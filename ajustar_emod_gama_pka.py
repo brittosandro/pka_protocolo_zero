@@ -5,6 +5,12 @@ Ajusta E_mod_TB e os seis polinômios (LFER a 6FER) às moléculas da tabela e g
 com os valores por molécula. O ajuste é refeito a cada execução: este script descreve o
 conjunto usado e não serve para prever o pKa de moléculas fora dele.
 
+Na tela saem, para cada ajuste, R2, MAD e RMSD de dois tipos:
+  treinamento         nas mesmas moléculas usadas no ajuste
+  validação cruzada   cada molécula é prevista por um modelo (E_mod_TB e polinômio)
+                      ajustado só com as outras (leave-one-out)
+Os valores por molécula gravados no CSV são os do ajuste com todas as moléculas.
+
 Energias em hartree; Gama e pKa adimensionais.
   delta_E       E(base) - E(ácido), r2SCAN-3c/SMD
   delta_E_solv  E(base) - E(ácido), GFN2/ALPB
@@ -27,6 +33,37 @@ KCAL, RTLN10 = 627.5096, 1.3633
 MINIMO = 10     # abaixo disto os ajustes (até sete parâmetros) não têm sentido
 DESCRITORES = ["Delta_wbo", "ACIDcalc_bonded_atom_charge", "BASEcalc_bonded_atom_charge",
                "ACIDcalc_missing_atom_charge"]
+AJUSTES = ("LFER", "QFER", "CFER", "4FER", "5FER", "6FER")
+
+
+def coeficientes_emod(X, alvo):
+    return np.linalg.lstsq(X, alvo, rcond=None)[0]
+
+
+def prever(x, y, grau, novos):
+    """Ajusta o polinômio a (x, y) e o avalia em 'novos'. A padronização de x evita
+    problemas numéricos nos graus altos e não altera o ajuste."""
+    m, d = x.mean(), x.std()
+    return np.polyval(np.polyfit((x - m) / d, y, grau), (novos - m) / d)
+
+
+def validacao_cruzada(X, alvo, dG, y):
+    """pKa de cada molécula previsto sem ela no ajuste de E_mod_TB nem no do polinômio."""
+    previsto = {(g, a): np.empty(len(y)) for g in ("Gama", "Gama_corr") for a in AJUSTES}
+    for i in range(len(y)):
+        fica = np.arange(len(y)) != i
+        emod = X @ coeficientes_emod(X[fica], alvo[fica])
+        for g, G in (("Gama", dG), ("Gama_corr", dG + emod)):
+            x = G * KCAL / RTLN10
+            for grau, a in enumerate(AJUSTES, 1):
+                previsto[g, a][i] = prever(x[fica], y[fica], grau, x[i])
+    return previsto
+
+
+def metricas(y, calculado):
+    r = y - calculado
+    r2 = 1 - (r**2).sum() / ((y - y.mean())**2).sum()
+    return f"{r2:8.3f}{np.abs(r).mean():7.2f}{np.sqrt((r**2).mean()):7.2f}"
 
 
 def main():
@@ -49,9 +86,9 @@ def main():
 
     s = pd.DataFrame({"pKa_exp": y, "delta_E": t["BASE Energy"] - t["ACID Energy"],
                       "delta_E_solv": t["BASE GFN"] - t["ACID GFN"]})
-    X = np.c_[np.ones(len(t)), t[DESCRITORES]]
+    X = np.c_[np.ones(len(t)), t[DESCRITORES].to_numpy(float)]
     alvo = s.delta_E - s.delta_E_solv
-    c = np.linalg.lstsq(X, alvo, rcond=None)[0]
+    c = coeficientes_emod(X, alvo)
     s["E_mod_TB"] = X @ c
     s["E_GFN_corr"] = s.delta_E_solv + s.E_mod_TB
     s["Delta_Delta_E"] = s.delta_E - s.E_GFN_corr
@@ -61,15 +98,17 @@ def main():
 
     print(f"{len(s)} moléculas")
     print("E_mod_TB (hartree): " + ", ".join(f"c{i} = {v:.6f}" for i, v in enumerate(c)))
+    pka = y.to_numpy()
+    cruzada = validacao_cruzada(X, alvo.to_numpy(), s.delta_G_GFN.to_numpy(), pka)
     for g, rotulo in (("Gama", "sem_corr"), ("Gama_corr", "corr")):
-        a, b = np.polyfit(s[g], y, 1)
+        x = s[g].to_numpy()
+        a, b = np.polyfit(x, pka, 1)
         print(f"\n{g}: LFER pKa = {a:.5f} * {g} + ({b:.4f})")
-        z = (s[g] - s[g].mean()) / s[g].std()
-        for k, nome in enumerate(("LFER", "QFER", "CFER", "4FER", "5FER", "6FER"), 1):
-            p = s[f"pKa_{nome}_{rotulo}"] = np.polyval(np.polyfit(z, y, k), z)
-            r = y - p
-            print(f"  {nome}: R2 {1 - (r**2).sum() / ((y - y.mean())**2).sum():.3f}, "
-                  f"MAD {r.abs().mean():.2f}, RMSD {np.sqrt((r**2).mean()):.2f}")
+        print(f"{'':8}{'treinamento':^22}   {'validação cruzada':^22}")
+        print(f"{'':8}{'R2':>8}{'MAD':>7}{'RMSD':>7}   {'R2':>8}{'MAD':>7}{'RMSD':>7}")
+        for grau, nome in enumerate(AJUSTES, 1):
+            p = s[f"pKa_{nome}_{rotulo}"] = prever(x, pka, grau, x)
+            print(f"  {nome:6}{metricas(pka, p)}   {metricas(pka, cruzada[g, nome])}")
     s.round(8).to_csv(op.saida, index_label="Molecule")
     print(f"\nTabela em {op.saida}")
 

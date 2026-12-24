@@ -244,7 +244,8 @@ E_{mod}^{TB}=c_0+c_1\,BO+c_2\,q_X^{\text{ácido}}+c_3\,q_X^{\text{base}}+c_4\,q_
 
 em que ΔG é a energia livre da base menos a do ácido e BO é a ordem de Mayer da ligação H–X. Os coeficientes c são ajustados à diferença entre as energias de dissociação r2SCAN-3c/SMD e GFN2. Depois, o pKa experimental é ajustado a Γ por polinômios de grau 1 a 6 (LFER, QFER, CFER, 4FER, 5FER e 6FER).
 
-- Os coeficientes, R², MAD e RMSD aparecem na tela. Os valores por molécula vão para o CSV de saída.
+- Na tela aparecem os coeficientes e, para cada ajuste, R², MAD e RMSD de treinamento e de validação cruzada (ver [Resultados](#resultados-nas-82-moléculas)).
+- Os valores por molécula vão para o CSV de saída. São os do ajuste com todas as moléculas, ou seja, de treinamento.
 - O pKa experimental vem de `dados/PKA74_exp.csv`. Para outro conjunto, use `--exp` com um CSV de colunas `acid,pka_exp`.
 - São necessárias pelo menos 10 moléculas com pKa experimental.
 
@@ -254,23 +255,41 @@ em que ΔG é a energia livre da base menos a do ácido e BO é a ordem de Mayer
 
 Na rodada de referência, de 24 de dezembro de 2026, 81 moléculas terminaram como `OK` e uma como `AVISO` (`phboron`). Nenhum modo imaginário restou. O cálculo levou cerca de 15 minutos em um computador com 31 GB de memória.
 
-Ajustes com Γ corrigido (MAD e RMSD em unidades de pKa; RMSD LOO deixa cada molécula de fora do ajuste polinomial, sem reajustar E_mod):
+As métricas dos ajustes são de dois tipos:
 
-| Ajuste | R² | MAD | RMSD LOO |
-|---|---|---|---|
-| LFER | 0,901 | 3,03 | 4,17 |
-| QFER | 0,901 | 3,04 | 4,27 |
-| CFER | 0,903 | 3,01 | 4,38 |
-| 4FER | 0,907 | 2,94 | 4,56 |
-| 5FER | 0,912 | 2,84 | 4,32 |
-| 6FER | 0,914 | 2,85 | 4,86 |
+- **Treinamento:** calculadas nas mesmas 82 moléculas usadas para ajustar E_mod e os polinômios. Medem a qualidade do ajuste, e não a capacidade de prever moléculas novas.
+- **Validação cruzada (leave-one-out):** cada molécula é prevista por um modelo ajustado só com as outras 81, incluindo o E_mod. Estima o erro em moléculas semelhantes às do conjunto.
 
-O LFER é o ajuste recomendado, por ter o menor RMSD LOO.
+Não há um conjunto de teste externo. MAD e RMSD estão em unidades de pKa.
+
+**Γ corrigido**
+
+| Ajuste | R² (treinamento) | MAD (treinamento) | RMSD (treinamento) | R² (val. cruzada) | MAD (val. cruzada) | RMSD (val. cruzada) |
+|---|---|---|---|---|---|---|
+| LFER | 0,901 | 3,03 | 4,02 | 0,885 | 3,22 | 4,33 |
+| QFER | 0,901 | 3,04 | 4,02 | 0,879 | 3,28 | 4,43 |
+| CFER | 0,903 | 3,01 | 3,98 | 0,873 | 3,34 | 4,54 |
+| 4FER | 0,907 | 2,94 | 3,90 | 0,862 | 3,39 | 4,73 |
+| 5FER | 0,912 | 2,84 | 3,78 | 0,874 | 3,26 | 4,52 |
+| 6FER | 0,914 | 2,85 | 3,74 | 0,847 | 3,49 | 4,99 |
+
+**Γ sem correção**
+
+| Ajuste | R² (treinamento) | MAD (treinamento) | RMSD (treinamento) | R² (val. cruzada) | MAD (val. cruzada) | RMSD (val. cruzada) |
+|---|---|---|---|---|---|---|
+| LFER | 0,878 | 3,34 | 4,45 | 0,869 | 3,44 | 4,61 |
+| QFER | 0,880 | 3,23 | 4,42 | 0,865 | 3,38 | 4,69 |
+| CFER | 0,884 | 3,16 | 4,35 | 0,862 | 3,39 | 4,74 |
+| 4FER | 0,889 | 3,06 | 4,25 | 0,855 | 3,40 | 4,86 |
+| 5FER | 0,894 | 3,02 | 4,16 | 0,860 | 3,40 | 4,77 |
+| 6FER | 0,894 | 3,02 | 4,15 | 0,832 | 3,58 | 5,23 |
+
+O ajuste recomendado é o LFER com Γ corrigido, que tem o melhor R², MAD e RMSD na validação cruzada. Os polinômios de grau maior melhoram as métricas de treinamento, mas não as de validação cruzada, o que indica sobreajuste.
 
 ## Limitações
 
 - **Uma única estrutura.** O resultado depende da geometria inicial. Para moléculas flexíveis, é preferível um protocolo com busca conformacional.
-- **Precisão.** O erro médio é de cerca de 3 unidades de pKa nas próprias moléculas do ajuste, e pode ser maior em outras.
+- **Precisão.** No LFER com Γ corrigido, o erro médio absoluto é de 3,0 unidades de pKa no treinamento e de 3,2 na validação cruzada. Pode ser maior em classes de moléculas pouco representadas nas 82.
 - **Sítio de desprotonação.** É o de menor energia em GFN2. Confira se corresponde ao sítio experimental.
 - **Só singletos.** Radicais e outras espécies de camada aberta não são tratados.
 - **Só água.** O solvente está fixo no script.
