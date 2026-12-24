@@ -1,8 +1,8 @@
 # pka_protocolo_zero
 
-Protocolo de estrutura única para o cálculo de pKa em água.
+Protocolo para o cálculo de pKa em água.
 
-Este repositório calcula, para cada ácido, as energias da forma ácida (HA) e da forma básica (A⁻) em água, e reúne em uma tabela os dados usados no ajuste do pKa. Um único script faz tudo, da geometria `.xyz` até a tabela final.
+Este repositório calcula, para cada ácido, as energias da forma ácida (HA) e da forma básica (A⁻) em água, e reúne em uma tabela os dados usados no ajuste do pKa. O script faz tudo, da geometria `.xyz` até a tabela final.
 
 Cada espécie é representada por **uma única estrutura**, sem busca conformacional e sem águas explícitas.
 
@@ -25,7 +25,7 @@ Cada espécie é representada por **uma única estrutura**, sem busca conformaci
 | 3 | Conferir `relatorio.csv` | Quais moléculas são utilizáveis |
 | 4 | Opcional: rodar `ajustar_emod_gama_pka.py` | E_mod, Γ e pKa de cada molécula |
 
-Não há um script separado para extrair os dados: o passo 2 já extrai tudo no final.
+O script tando faz os cálculos quanto extrai os dados. Observe que o passo 2 já extrai tudo ao final.
 
 ## Conteúdo
 
