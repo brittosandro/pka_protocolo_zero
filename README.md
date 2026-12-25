@@ -219,7 +219,7 @@ Em `ACIDcalc/` e `BASEcalc/`, os arquivos principais são `xtbopt.xyz` (geometri
 | `ACIDcalc_missing_atom_charge` | Carga do H ácido, no ácido |
 | `ACIDcalc_bonded_atom_charge` | Carga de X, no ácido |
 | `BASEcalc_bonded_atom_charge` | Carga de X, na base |
-| `Delta_wbo` | Ordem de ligação de **Mayer** da ligação H–X no ácido |
+| `bo` | Ordem de ligação de **Mayer** da ligação H–X no ácido |
 
 Apesar do nome, `Delta_wbo` não é uma variação de ordens de Wiberg: contém a ordem de Mayer.
 
