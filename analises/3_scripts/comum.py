@@ -17,7 +17,8 @@ import numpy as np
 import pandas as pd
 
 sys.dont_write_bytecode = True
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
+REFERENCIA = RAIZ / "analises/2_tabelas"
 HARTREE = 627.5095
 RTLN10 = np.log(10) * 0.00198720425 * 298.15        # os valores do CREST, por causa da CFER publicada
 GRAUS = {"LFER": 1, "CFER": 3}
@@ -42,9 +43,9 @@ NA_BASE_DO_ARTIGO = [f"TR224_{n}" for n in ("044", "046", "047", "050", "051", "
 
 def opcoes(doc):
     ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tabelas", type=Path, default=RAIZ,
-                    help="pasta com as resultados_*/ (padrão: as de referência, na raiz do repositório)")
-    ap.add_argument("--saidas", type=Path, default=RAIZ / "analises/saidas", help="onde gravar os CSV")
+    ap.add_argument("--tabelas", type=Path, default=REFERENCIA,
+                    help="pasta com as tabelas de cada conjunto (padrão: as de referência, em analises/2_tabelas)")
+    ap.add_argument("--saidas", type=Path, default=RAIZ / "analises/4_saidas", help="onde gravar os CSV")
     op = ap.parse_args()
     op.saidas.mkdir(parents=True, exist_ok=True)
     return op
@@ -72,7 +73,7 @@ def ler_tabela(arq, indice="Molecule"):
 
 
 def ler(pasta, exp=None):
-    """Uma pasta resultados_*/ do calc_energias.py; com exp, também o pKa, a classe e a conferência do sítio."""
+    """As tabelas de um conjunto (82, TR224...); com exp, também o pKa, a classe e a conferência do sítio."""
     t = ler_tabela(pasta / "fitting_data.csv")
     r = ler_tabela(pasta / "relatorio.csv").loc[t.index]
     q = ler_tabela(pasta / "descritores.csv").loc[t.index]
@@ -90,12 +91,12 @@ def ler(pasta, exp=None):
 
 
 def ler_82(tabelas):
-    return ler(tabelas / "resultados_82", RAIZ / "dados/PKA74_exp.csv")
+    return ler(tabelas / "82", RAIZ / "dados/PKA74_exp.csv")
 
 
 def ler_TR224(tabelas):
     """Acrescenta os subconjuntos de avaliação: 'principal' (O-H, N-H e C-H) e 'S-H'."""
-    m = ler(tabelas / "resultados_TR224", RAIZ / "teste_externo/TR224/pKa_exp.csv")
+    m = ler(tabelas / "TR224", REFERENCIA / "TR224/pKa_exp.csv")
     m["na_base"] = np.isin(m["mol"], NA_BASE_DO_ARTIGO)
     usar = m["sitio_certo"] & ~m["na_base"]
     m["principal"], m["S-H"] = usar & (m["X"] != "S"), usar & (m["X"] == "S")
@@ -112,9 +113,9 @@ def escolher(m, k):
 
 def ler_bases(tabelas, d, tr):
     """As bases de ajuste do E_mod: 82; 113 = 82 + 31; 164 = 113 + 8 da TR224 + 43."""
-    b113 = juntar(d, ler(tabelas / "resultados_ecorr_31"))
+    b113 = juntar(d, ler(tabelas / "ecorr_31"))
     b121 = juntar(b113, escolher(tr, tr["na_base"]))
-    b164 = juntar(b121, ler(tabelas / "resultados_resto_43"))
+    b164 = juntar(b121, ler(tabelas / "resto_43"))
     for n, b in ((82, d), (113, b113), (121, b121), (164, b164)):
         if len(b["mol"]) != n:
             print(f"ATENÇÃO: a base de {n} tem {len(b['mol'])} moléculas nestas tabelas")

@@ -4,8 +4,8 @@
 #
 # Uso, de qualquer pasta:
 #   export ORCA=/caminho/completo/do/orca
-#   bash calculos/rodar_conformeros.sh          as 40 moléculas de teste_externo/TR224/subconjunto_conf.txt
-#   bash calculos/rodar_conformeros.sh todas    as 207; o que já terminou não é refeito
+#   bash analises/1_calculos/rodar_conformeros.sh          as 40 moléculas de geometrias/TR224/subconjunto_conf.txt
+#   bash analises/1_calculos/rodar_conformeros.sh todas    as 207; o que já terminou não é refeito
 #
 # Usa, sem alterar, os scripts do repositório https://github.com/brittosandro/pka_dataset_calcs:
 #   1. rodar_fluxo_A.sh com 0 água    xtb, CREST e ORCA para cada molécula
@@ -19,15 +19,15 @@
 #   CREST_THREADS   núcleos do CREST (6). Só muda o tempo: as opções da busca são as mesmas
 
 set -u
-RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SCRIPTS="${SCRIPTS_CONF:-$RAIZ/../pka_dataset_calcs/microssolvatacao/scripts}"
-TESTE="$RAIZ/teste_externo/TR224"
+TESTE="$RAIZ/analises/1_calculos/geometrias/TR224"
 SERIE="$RAIZ/resultados/TR224_conf"
 export CREST_THREADS="${CREST_THREADS:-6}"
 
 erro() { echo "ERRO: $*" >&2; exit 1; }
 
-[ $# -eq 0 ] || [ "$*" = todas ] || erro "uso: bash calculos/rodar_conformeros.sh [todas]"
+[ $# -eq 0 ] || [ "$*" = todas ] || erro "uso: bash analises/1_calculos/rodar_conformeros.sh [todas]"
 export ORCA_PATH="${ORCA:-}"       # o nome que os scripts do outro repositório leem
 [[ "$ORCA_PATH" = /* ]] && [ -x "$ORCA_PATH" ] || erro "defina ORCA com o caminho completo do ORCA: export ORCA=/caminho/completo/do/orca"
 for p in xtb crest python3; do command -v "$p" >/dev/null || erro "$p não está no PATH"; done

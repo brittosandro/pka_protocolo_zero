@@ -29,7 +29,7 @@ Cada espécie é representada por **uma única estrutura**, sem busca conformaci
 
 O `calc_energias.py` tanto faz os cálculos quanto extrai os dados: o passo 2 já grava as tabelas ao final.
 
-Para refazer os ajustes e as análises, do começo ao fim, siga o **[ROTEIRO.md](ROTEIRO.md)**.
+Para refazer os ajustes e as análises, do começo ao fim, siga o **[roteiro da pasta `analises/`](analises/README.md)**.
 
 ## Conteúdo
 
@@ -38,15 +38,11 @@ Para refazer os ajustes e as análises, do começo ao fim, siga o **[ROTEIRO.md]
 | `calc_energias.py` | Script principal: cálculos, conferências e extração dos dados |
 | `ajustar_emod_gama_pka.py` | Ajusta E_mod e os polinômios de pKa a partir da tabela |
 | `prever_pka.py` | Prevê o pKa de moléculas novas, com os parâmetros das 82 fixos |
-| [`ROTEIRO.md`](ROTEIRO.md) | Sequência de comandos para reproduzir todas as análises |
 | [`DADOS.md`](DADOS.md) | Origem e licença dos dados de terceiros |
-| `analises/` | Scripts das análises, valores de referência e saídas |
-| `calculos/` | Scripts que refazem os cálculos de todos os conjuntos |
+| [`analises/`](analises/README.md) | Tudo o que é preciso para reproduzir as análises, com o roteiro na ordem de execução |
 | `geometrias/` | Geometrias iniciais dos 82 ácidos |
-| `teste_externo/TR224/` | Geometrias e pKa experimental das 207 moléculas do teste externo |
-| `geometrias_emod/` | Geometrias dos 74 ácidos a mais usados no ajuste do E_mod |
 | `dados/PKA74_exp.csv` | pKa experimental dos 82 ácidos |
-| `resultados_82/`, `resultados_TR224/`, `resultados_ecorr_31/`, `resultados_resto_43/`, `resultados_TR224_conf/` | Tabelas de referência de cada conjunto |
+| `resultados_82/` | Tabelas de referência das 82 moléculas |
 
 ## Instalação
 
@@ -311,7 +307,7 @@ O ajuste recomendado é o LFER com Γ corrigido, que tem o melhor R², MAD e RMS
 
 O protocolo foi aplicado a 207 moléculas da base TR224, com os parâmetros das 82 fixos. No ajuste recomendado, o MAD é 3,03, o RMSD, 3,43 e o R², 0,19.
 
-O [ROTEIRO.md](ROTEIRO.md) refaz esse teste e as análises que explicam o erro. Os principais resultados:
+O [roteiro](analises/README.md) refaz esse teste e as análises que explicam o erro. Os principais resultados:
 
 - **O erro é sistemático.** O pKa sai alto demais nos O–H e baixo demais nos N–H, S–H e C–H.
 - **A fórmula do E_mod é o que mais pesa.** Com coeficientes por elemento e a fórmula de Pracht e Grimme, o MAD cai de 2,90 para 1,86 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.

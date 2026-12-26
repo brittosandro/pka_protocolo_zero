@@ -2,8 +2,8 @@
 """Reúne as tabelas de uma rodada nova no formato que os scripts de analises/ leem.
 
 Entrada: a pasta com as saídas do rodar_calculos.sh (82, TR224, ecorr_31, resto_43 e TR224_conf).
-Saída: uma pasta com resultados_82/, resultados_TR224/, resultados_ecorr_31/, resultados_resto_43/ e
-resultados_TR224_conf/. Cada uma recebe as tabelas de energia, sem alteração, e descritores.csv, com os
+Saída: uma pasta com as subpastas 82/, TR224/, ecorr_31/, resto_43/ e TR224_conf/, como em analises/2_tabelas/.
+Cada uma recebe as tabelas de energia, sem alteração, e descritores.csv, com os
 descritores da fórmula Pracht, extraídos dos arquivos wbo, charges e xtbopt.xyz de cada espécie:
 
   soma_BO_X_acido, soma_BO_X_base   soma das ordens de Wiberg (GFN2) do átomo X. O xtb só grava as maiores que
@@ -14,7 +14,7 @@ descritores da fórmula Pracht, extraídos dos arquivos wbo, charges e xtbopt.xy
 Com confôrmeros, os descritores são médias com os pesos de etapa2/ensemble_conformers.csv.
 
 Uso, da raiz do repositório:
-  python3 calculos/montar_tabelas.py [--calculos resultados] [--saida resultados/tabelas] [--so 82 TR224 ...]
+  python3 analises/1_calculos/montar_tabelas.py [--calculos resultados] [--saida resultados/tabelas] [--so 82 TR224 ...]
 Precisa de numpy e pandas.
 """
 import argparse
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RAIZ = Path(__file__).resolve().parents[1]
+RAIZ = Path(__file__).resolve().parents[2]
 CONJUNTOS = ("82", "TR224", "ecorr_31", "resto_43", "TR224_conf")
 COLUNAS = ["soma_BO_X_acido", "soma_BO_X_base", "qX_acido", "qX_base", "qH_medio"]
 
@@ -116,14 +116,14 @@ def main():
     ap.add_argument("--so", nargs="+", choices=CONJUNTOS, default=CONJUNTOS, metavar="CONJUNTO")
     op = ap.parse_args()
     for nome in op.so:
-        origem, destino = op.calculos / nome, op.saida / f"resultados_{nome}"
+        origem, destino = op.calculos / nome, op.saida / nome
         if nome == "TR224_conf":
             tabelas = [origem / "FINAL" / f"all_dissociation_{q}.csv" for q in ("results", "status")]
         else:
             tabelas = [origem / "fitting_data.csv", origem / "relatorio.csv"]
         faltam = [str(a) for a in tabelas if not a.is_file()]
         if faltam:
-            sys.exit(f"{nome}: não achei {', '.join(faltam)}; rode antes: bash calculos/rodar_calculos.sh {nome}")
+            sys.exit(f"{nome}: não achei {', '.join(faltam)}; rode antes: bash analises/1_calculos/rodar_calculos.sh {nome}")
         t = pd.read_csv(tabelas[0]).set_index("Molecule")
         incompletas = t.index[t.filter(regex="Energy|GFN|charge|wbo").isna().any(axis=1)]
         if len(incompletas):

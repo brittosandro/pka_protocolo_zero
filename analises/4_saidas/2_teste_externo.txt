@@ -1,7 +1,7 @@
 treinamento: 82 moléculas; previsão: 207 moléculas novas
 E_mod_TB (hartree): c0 = 0.247450, c1 = 0.006775, c2 = 0.016480, c3 = 0.023903, c4 = 0.077694
 LFER recomendado: pKa = 0.76796 * Gama_corr + (-151.9180)
-previsões em analises/saidas/2_previsao_TR224.csv
+previsões em analises/4_saidas/2_previsao_TR224.csv
 
 ATENÇÃO: próton removido de outro átomo em 5: o pKa experimental não corresponde à base calculada
   TR224_019+ TR224_021+ TR224_028 TR224_040 TR224_103
@@ -130,4 +130,4 @@ Maiores erros (LFER com Gama corrigido)
   TR224_153+           exp   0.28  previsto  -6.13  erro  -6.41
   TR224_039            exp   7.95  previsto   1.81  erro  -6.14
 
-métricas em analises/saidas/2_previsao_TR224_metricas.csv
+métricas em analises/4_saidas/2_previsao_TR224_metricas.csv

@@ -21,4 +21,4 @@ Gama_corr: LFER pKa = 0.76796 * Gama_corr + (-151.9180)
   5FER     0.912   2.84   3.78      0.874   3.26   4.52
   6FER     0.914   2.85   3.74      0.847   3.49   4.99
 
-Tabela em analises/saidas/1_emod_gama_pka.csv
+Tabela em analises/4_saidas/1_emod_gama_pka.csv

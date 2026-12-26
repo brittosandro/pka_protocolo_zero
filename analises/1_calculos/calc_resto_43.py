@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""calc_energias.py com dois ajustes técnicos, para as 43 moléculas de geometrias_emod/resto_43.
+"""calc_energias.py com dois ajustes técnicos, para as 43 moléculas de geometrias/resto_43.
 
 O protocolo é o mesmo (xtb --opt, --opt tight, --ohess e ORCA r2SCAN-3c/SMD). O calc_energias.py é importado,
 sem ser alterado, e só muda o que segue, nas moléculas indicadas:
@@ -14,8 +14,9 @@ Uso: as mesmas opções do calc_energias.py. O rodar_calculos.sh chama este scri
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parents[1]
-BASES_FIXAS = RAIZ / "geometrias_emod/bases_fixas"
+AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parents[1]
+BASES_FIXAS = AQUI / "geometrias/bases_fixas"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(RAIZ))
 import calc_energias as C

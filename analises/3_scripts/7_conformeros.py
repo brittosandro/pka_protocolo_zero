@@ -23,7 +23,7 @@ def main():
     op = C.opcoes(__doc__)
     d, tr = C.ler_82(op.tabelas), C.ler_TR224(op.tabelas)
     bases = C.ler_bases(op.tabelas, d, tr)
-    pasta = op.tabelas / "resultados_TR224_conf"
+    pasta = op.tabelas / "TR224_conf"
     t = C.ler_tabela(pasta / "all_dissociation_results.csv")
     q = C.ler_tabela(pasta / "descritores.csv")
     t = t.loc[t.index.intersection(q.index).intersection(tr["mol"])]     # só as que têm os dois resultados

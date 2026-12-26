@@ -12,17 +12,17 @@ O material suplementar está no figshare da ACS, em [estruturas](https://doi.org
 |---|---|---|
 | `geometrias/` (82) | `PKA74/*/A/struc-gfn2.xyz` | Só a forma ácida; carga no nome do arquivo |
 | `dados/PKA74_exp.csv` | `PKA74/*/.pkaref` | Reunidos em uma tabela |
-| `teste_externo/TR224/*_xyz/` (207) | `TR224/*/A/struc-r2scan3c.xyz` | Só a primeira estrutura do ácido; arquivos renomeados, com a carga no nome; SMILES na segunda linha |
-| `geometrias_emod/ecorr_31/` e `resto_43/` | `ecorr-fit/*/A/struc_gfn2.xyz` | Só a forma ácida; carga no nome do arquivo |
-| `geometrias_emod/bases_fixas/` (8) | `ecorr-fit/*/B/struc_gfn2.xyz` | Só a base; carga do ácido no nome |
-| `teste_externo/TR224/pKa_exp.csv` | Tabelas S8 a S19 do PDF | Selecionadas 207 moléculas; acrescentados classe, sítio esperado e número de confôrmeros |
+| `analises/1_calculos/geometrias/TR224/*_xyz/` (207) | `TR224/*/A/struc-r2scan3c.xyz` | Só a primeira estrutura do ácido; arquivos renomeados, com a carga no nome; SMILES na segunda linha |
+| `analises/1_calculos/geometrias/ecorr_31/` e `analises/1_calculos/geometrias/resto_43/` | `ecorr-fit/*/A/struc_gfn2.xyz` | Só a forma ácida; carga no nome do arquivo |
+| `analises/1_calculos/geometrias/bases_fixas/` (8) | `ecorr-fit/*/B/struc_gfn2.xyz` | Só a base; carga do ácido no nome |
+| `analises/2_tabelas/TR224/pKa_exp.csv` | Tabelas S8 a S19 do PDF | Selecionadas 207 moléculas; acrescentados classe, sítio esperado e número de confôrmeros |
 
 Os pKa experimentais da TR224 foram reunidos originalmente por B. Thapa e K. Raghavachari, *J. Chem. Theory Comput.* **2019**, 15, 6025–6035 ([doi:10.1021/acs.jctc.9b00606](https://doi.org/10.1021/acs.jctc.9b00606)).
 
 ## Coeficientes publicados
 
-Os coeficientes do E_mod e da CFER em `analises/comum.py` (`PUBLICADO` e `CFER_PUBLICADA`) são do mesmo artigo e foram copiados do código do [CREST](https://github.com/crest-lab/crest) (`acidbase.f90` e `pka.f90`).
+Os coeficientes do E_mod e da CFER em `analises/3_scripts/comum.py` (`PUBLICADO` e `CFER_PUBLICADA`) são do mesmo artigo e foram copiados do código do [CREST](https://github.com/crest-lab/crest) (`acidbase.f90` e `pka.f90`).
 
 ## Resultados deste trabalho
 
-As tabelas em `resultados_*/` e `analises/saidas/` foram calculadas neste trabalho, a partir das geometrias acima.
+As tabelas em `resultados_82/`, `analises/2_tabelas/` e `analises/4_saidas/` foram calculadas neste trabalho, a partir das geometrias acima.

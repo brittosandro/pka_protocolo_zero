@@ -4,7 +4,7 @@
 Cada valor de referência tem um número de casas decimais; a saída confere se, arredondada, dá o mesmo valor.
 Em uma rodada nova dos cálculos, pequenas diferenças são esperadas: use --tolerancia para aceitá-las.
 
-Uso:  python3 analises/conferir.py [--saidas analises/saidas] [--tolerancia 0]
+Uso:  python3 analises/conferir.py [--saidas analises/4_saidas] [--tolerancia 0]
 Termina com código 1 se algum valor não conferir.
 """
 import argparse
@@ -18,7 +18,7 @@ AQUI = Path(__file__).resolve().parent
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--saidas", type=Path, default=AQUI / "saidas")
+    ap.add_argument("--saidas", type=Path, default=AQUI / "4_saidas")
     ap.add_argument("--tolerancia", type=float, default=0, help="diferença aceita além do arredondamento")
     op = ap.parse_args()
     ref = pd.read_csv(AQUI / "valores_de_referencia.csv", dtype={"filtro": str})

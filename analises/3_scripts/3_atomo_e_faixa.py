@@ -61,7 +61,7 @@ def valor_p(y, base, extra, n=5000):
 def main():
     op = C.opcoes(__doc__)
     d, tr = C.ler_82(op.tabelas), C.ler_TR224(op.tabelas)
-    for m, pasta in ((d, "resultados_82"), (tr, "resultados_TR224")):
+    for m, pasta in ((d, "82"), (tr, "TR224")):
         m["carga"] = C.ler_tabela(op.tabelas / pasta / "relatorio.csv").carga_acido.loc[m["mol"]].to_numpy(float)
     tr = C.escolher(tr, tr["sitio_certo"])
     y, X, carga = d["y"], d["X"], d["carga"]
