@@ -1,0 +1,24 @@
+82 moléculas
+E_mod_TB (hartree): c0 = 0.247450, c1 = 0.006775, c2 = 0.016480, c3 = 0.023903, c4 = 0.077694
+
+Gama: LFER pKa = 0.63314 * Gama + (-47.6112)
+             treinamento           validação cruzada   
+              R2    MAD   RMSD         R2    MAD   RMSD
+  LFER     0.878   3.34   4.45      0.869   3.44   4.61
+  QFER     0.880   3.23   4.42      0.865   3.38   4.69
+  CFER     0.884   3.16   4.35      0.862   3.39   4.74
+  4FER     0.889   3.06   4.25      0.855   3.40   4.86
+  5FER     0.894   3.02   4.16      0.860   3.40   4.77
+  6FER     0.894   3.02   4.15      0.832   3.58   5.23
+
+Gama_corr: LFER pKa = 0.76796 * Gama_corr + (-151.9180)
+             treinamento           validação cruzada   
+              R2    MAD   RMSD         R2    MAD   RMSD
+  LFER     0.901   3.03   4.02      0.885   3.22   4.33
+  QFER     0.901   3.04   4.02      0.879   3.28   4.43
+  CFER     0.903   3.01   3.98      0.873   3.34   4.54
+  4FER     0.907   2.94   3.90      0.862   3.39   4.73
+  5FER     0.912   2.84   3.78      0.874   3.26   4.52
+  6FER     0.914   2.85   3.74      0.847   3.49   4.99
+
+Tabela em analises/saidas/1_emod_gama_pka.csv

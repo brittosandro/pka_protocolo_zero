@@ -1,0 +1,208 @@
+acid,pka_exp,classe,X_indice_esperado,grupo,conformeros,conformeros_acido,conformeros_base,SMILES
+TR224_002+,2.1,azinas/imidazóis,5,ate 2 conformeros,1,1,1,c1cc[nH+]nc1
+TR224_003+,2.84,azinas/imidazóis,6,ate 2 conformeros,1,1,1,Clc1ccc[nH+]c1
+TR224_004+,3.28,azinas/imidazóis,6,flexiveis,3,3,2,COc1cccc[nH+]1
+TR224_005+,3.39,azinas/imidazóis,8,ate 2 conformeros,1,1,1,c1ccc2c[nH+]ncc2c1
+TR224_006+,4.85,azinas/imidazóis,10,ate 2 conformeros,1,1,1,c1ccc2[nH+]cccc2c1
+TR224_007+,4.86,azinas/imidazóis,6,ate 2 conformeros,2,2,2,Oc1ccc[nH+]c1
+TR224_008+,4.88,azinas/imidazóis,6,ate 2 conformeros,2,2,2,COc1ccc[nH+]c1
+TR224_009+,5.05,azinas/imidazóis,11,ate 2 conformeros,1,1,1,c1ccc2cc3[nH+]cccc3cc2c1
+TR224_011+,5.6,azinas/imidazóis,14,ate 2 conformeros,1,1,1,c1ccc2[nH+]c3ccccc3cc2c1
+TR224_012+,5.7,azinas/imidazóis,6,flexiveis,5,5,3,CCc1ccc[nH+]c1
+TR224_013+,5.82,azinas/imidazóis,6,flexiveis,3,3,3,CC(C)(C)c1ccc[nH+]c1
+TR224_014,5.87,azinas/imidazóis,1,flexiveis,11,4,11,[NH3+]C(Cc1cnc[nH]1)C(=O)[O-]
+TR224_015+,5.97,azinas/imidazóis,6,flexiveis,5,5,3,CCc1cccc[nH+]1
+TR224_016+,5.99,azinas/imidazóis,6,ate 2 conformeros,2,2,2,CC(C)(C)c1cc[nH+]cc1
+TR224_017+,6.0,azinas/imidazóis,7;9,ate 2 conformeros,1,1,1,c1ccc2[nH+]c[nH]c2c1
+TR224_018+,6.02,azinas/imidazóis,6,flexiveis,3,3,3,CCc1cc[nH+]cc1
+TR224_019+,6.45,azinas/imidazóis,5,flexiveis,6,6,5,OCc1c[nH]c[nH+]1
+TR224_020+,6.62,azinas/imidazóis,6,ate 2 conformeros,2,2,1,COc1cc[nH+]cc1
+TR224_021+,7.05,azinas/imidazóis,6,flexiveis,54,35,54,CC(=O)NC(Cc1c[nH+]c[nH]1)C(=O)O
+TR224_022+,7.75,azinas/imidazóis,2;5,ate 2 conformeros,1,1,1,Cc1[nH]cc[nH+]1
+TR224_023,11.6,álcoois,3,ate 2 conformeros,2,2,1,CC(C)(O)C(F)(F)F
+TR224_024,12.02,álcoois,3,ate 2 conformeros,2,2,1,OCC(Cl)(Cl)Cl
+TR224_026,13.55,álcoois,4,flexiveis,3,3,1,C#CCO
+TR224_027,14.8,álcoois,2,flexiveis,11,11,4,COCCO
+TR224_028,14.9,álcoois,5,flexiveis,57,57,2,CC(O)CCO
+TR224_029,15.1,álcoois,2;5,flexiveis,23,23,1,OCCCO
+TR224_030,15.4,álcoois,8,flexiveis,4,4,2,OCc1ccccc1
+TR224_031,15.52,álcoois,2,flexiveis,8,8,3,CC=CCO
+TR224_033,15.9,álcoois,2,ate 2 conformeros,2,2,1,CCO
+TR224_034,16.1,álcoois,2,flexiveis,5,5,2,CCCO
+TR224_035,16.84,álcoois,7,flexiveis,4,4,1,OC1CCCCC1
+TR224_037,17.1,álcoois,2,ate 2 conformeros,2,2,1,CC(C)O
+TR224_038,7.86,tióis,4,ate 2 conformeros,2,2,1,C=C(C)S
+TR224_039,7.95,tióis,1,flexiveis,68,68,8,CCOC(=O)CS
+TR224_040,8.62,tióis,1,flexiveis,79,79,36,OCC(S)CS
+TR224_041,9.38,tióis,6,flexiveis,57,57,17,CCOCCS
+TR224_042,9.72,tióis,4,flexiveis,14,14,4,OCCS
+TR224_043,9.85,tióis,1,flexiveis,14,14,5,CC(C)(S)CO
+TR224_044,9.96,tióis,4,flexiveis,5,5,2,C=CCS
+TR224_046,10.33,tióis,1,ate 2 conformeros,1,1,1,CS
+TR224_047,10.61,tióis,3,ate 2 conformeros,2,2,1,CCS
+TR224_048,10.67,tióis,5,flexiveis,11,11,4,CCCCS
+TR224_049,10.86,tióis,1,ate 2 conformeros,2,2,1,CC(C)S
+TR224_050,11.05,tióis,1,ate 2 conformeros,1,1,1,CC(C)(C)S
+TR224_051,11.22,tióis,1,flexiveis,4,4,2,CCC(C)(C)S
+TR224_052+,5.3,aminas,1,ate 2 conformeros,2,1,2,N#CC[NH3+]
+TR224_053+,9.34,aminas,8,flexiveis,8,2,8,[NH3+]Cc1ccccc1
+TR224_054+,9.68,aminas,9,flexiveis,6,3,6,[NH3+]CCc1ccccc1
+TR224_055+,9.8,aminas,2,ate 2 conformeros,2,1,2,CC(C)[NH3+]
+TR224_056+,10.59,aminas,1,flexiveis,12,4,12,CCCC[NH3+]
+TR224_057+,10.6,aminas,3,flexiveis,5,3,5,CCC[NH3+]
+TR224_058+,10.63,aminas,2,ate 2 conformeros,1,1,1,C[NH3+]
+TR224_059+,10.68,aminas,2,ate 2 conformeros,2,2,1,CC(C)(C)[NH3+]
+TR224_060+,10.7,aminas,2,flexiveis,3,2,3,CC[NH3+]
+TR224_061+,11.23,aminas,7,ate 2 conformeros,2,1,2,CC(C)(C)C1CCC([NH3+])CC1
+TR224_062+,8.55,aminas,1,flexiveis,66,66,58,C[NH2+]CC(O)c1ccc(O)c(O)c1
+TR224_063+,10.54,aminas,2,flexiveis,4,4,3,CC[NH2+]C
+TR224_064+,10.78,aminas,2,ate 2 conformeros,2,2,2,C[NH2+]C
+TR224_065+,11.0,aminas,4,flexiveis,45,23,45,CCC[NH2+]CCC
+TR224_066+,11.02,aminas,2,flexiveis,9,9,9,CC[NH2+]CC
+TR224_067+,11.22,aminas,4,ate 2 conformeros,2,1,2,C1CC[NH2+]CC1
+TR224_068+,11.23,aminas,3,flexiveis,25,25,25,CCC[NH2+]C1CCCCC1
+TR224_069+,11.27,aminas,5,flexiveis,3,2,3,C1CC[NH2+]C1
+TR224_070+,9.69,aminas,4,flexiveis,7,6,7,C=CC[NH+]1CCCCC1
+TR224_072+,9.8,aminas,2,ate 2 conformeros,1,1,1,C[NH+](C)C
+TR224_073+,10.16,aminas,2,flexiveis,3,3,2,CC[NH+](C)C
+TR224_074+,10.75,aminas,3,flexiveis,16,10,16,CC[NH+](CC)CC
+TR224_077,1.24,ác. carboxílicos,3,flexiveis,3,3,3,O=C(O)C(F)F
+TR224_078,1.3,ác. carboxílicos,3,ate 2 conformeros,2,2,1,O=C(O)C(Cl)Cl
+TR224_079,2.44,ác. carboxílicos,6,ate 2 conformeros,2,2,1,N#CCC(=O)O
+TR224_080,2.66,ác. carboxílicos,3,ate 2 conformeros,2,2,1,O=C(O)CF
+TR224_081,2.8,ác. carboxílicos,3,flexiveis,8,8,6,CC(Cl)C(=O)O
+TR224_082,2.81,ác. carboxílicos,3,flexiveis,3,3,2,O=C(O)CCl
+TR224_083,2.86,ác. carboxílicos,6,flexiveis,4,4,1,C#CCC(=O)O
+TR224_084,2.86,ác. carboxílicos,3,flexiveis,4,4,1,O=C(O)CBr
+TR224_085,3.07,ác. carboxílicos,3,flexiveis,7,5,7,O=C(O)CC(F)(F)F
+TR224_086,3.53,ác. carboxílicos,3,flexiveis,10,10,1,CC(=O)CC(=O)O
+TR224_087,3.54,ác. carboxílicos,6,flexiveis,4,4,2,COCC(=O)O
+TR224_089,3.83,ác. carboxílicos,3,flexiveis,4,4,1,O=C(O)CO
+TR224_090,3.87,ác. carboxílicos,3,flexiveis,8,8,1,CC(O)C(=O)O
+TR224_091,4.1,ác. carboxílicos,5,flexiveis,5,5,3,O=C(O)CCCl
+TR224_092,4.26,ác. carboxílicos,3,ate 2 conformeros,2,2,1,C=CC(=O)O
+TR224_093,4.31,ác. carboxílicos,10,flexiveis,5,5,2,O=C(O)Cc1ccccc1
+TR224_094,4.35,ác. carboxílicos,6,flexiveis,10,10,3,C=CCC(=O)O
+TR224_095,4.52,ác. carboxílicos,7,flexiveis,24,24,22,O=C(O)CCCCl
+TR224_097,4.82,ác. carboxílicos,3,flexiveis,8,8,6,CCCC(=O)O
+TR224_098,4.87,ác. carboxílicos,3,flexiveis,10,10,5,CCC(=O)O
+TR224_099,4.9,ác. carboxílicos,9,flexiveis,5,5,3,O=C(O)C1CCCCC1
+TR224_100,5.05,ác. carboxílicos,3,ate 2 conformeros,2,2,2,CC(C)(C)C(=O)O
+TR224_101,4.72,tiofenóis,1,ate 2 conformeros,1,1,1,O=[N+]([O-])c1ccc(S)cc1
+TR224_102,5.24,tiofenóis,1,ate 2 conformeros,2,2,1,O=[N+]([O-])c1cccc(S)c1
+TR224_103,5.3,tiofenóis,1,ate 2 conformeros,2,2,1,O=c1[nH]cc(S)c(=O)[nH]1
+TR224_104,5.33,tiofenóis,1,ate 2 conformeros,2,2,1,CC(=O)c1ccc(S)cc1
+TR224_105,5.78,tiofenóis,1,ate 2 conformeros,2,2,1,Sc1cccc(Cl)c1
+TR224_106,6.02,tiofenóis,1,ate 2 conformeros,1,1,1,Sc1ccc(Br)cc1
+TR224_107,6.14,tiofenóis,1,ate 2 conformeros,1,1,1,Sc1ccc(Cl)cc1
+TR224_108,6.39,tiofenóis,9,flexiveis,3,3,2,COc1cccc(S)c1
+TR224_109,6.61,tiofenóis,1,ate 2 conformeros,1,1,1,Sc1ccccc1
+TR224_110,6.64,tiofenóis,1,flexiveis,3,3,2,Cc1ccccc1S
+TR224_111,6.66,tiofenóis,1,ate 2 conformeros,1,1,1,Cc1cccc(S)c1
+TR224_112,6.78,tiofenóis,1,flexiveis,3,3,3,COc1ccc(S)cc1
+TR224_113,6.82,tiofenóis,1,ate 2 conformeros,1,1,1,Cc1ccc(S)cc1
+TR224_114,6.79,fenóis,7,flexiveis,3,3,2,O=Cc1ccccc1O
+TR224_115,7.14,fenóis,7,ate 2 conformeros,1,1,1,O=[N+]([O-])c1ccc(O)cc1
+TR224_116,7.23,fenóis,10,ate 2 conformeros,2,2,1,O=[N+]([O-])c1ccccc1O
+TR224_117,7.66,fenóis,7,ate 2 conformeros,2,2,1,O=Cc1ccc(O)cc1
+TR224_118,7.95,fenóis,7,ate 2 conformeros,1,1,1,N#Cc1ccc(O)cc1
+TR224_119,8.0,fenóis,7,flexiveis,3,3,2,O=Cc1cccc(O)c1
+TR224_120,8.35,fenóis,10,ate 2 conformeros,2,2,1,O=[N+]([O-])c1cccc(O)c1
+TR224_121,8.41,fenóis,7,flexiveis,30,30,17,CC=CCOC(=O)c1ccc(O)cc1
+TR224_122,8.47,fenóis,7,flexiveis,3,3,2,COC(=O)c1ccc(O)cc1
+TR224_123,8.47,fenóis,7,flexiveis,60,60,33,CCCCOC(=O)c1ccc(O)cc1
+TR224_124,8.48,fenóis,8,ate 2 conformeros,2,2,1,Oc1ccccc1Cl
+TR224_125,8.5,fenóis,7,flexiveis,7,7,4,CCOC(=O)c1ccc(O)cc1
+TR224_126,8.61,fenóis,7,ate 2 conformeros,1,1,1,N#Cc1cccc(O)c1
+TR224_127,8.81,fenóis,8,ate 2 conformeros,2,2,1,Oc1ccccc1F
+TR224_128,9.02,fenóis,8,ate 2 conformeros,2,2,1,Oc1cccc(Cl)c1
+TR224_129,9.28,fenóis,8,ate 2 conformeros,1,1,1,Oc1cccc(F)c1
+TR224_130,9.38,fenóis,7,ate 2 conformeros,1,1,1,Oc1ccc(Cl)cc1
+TR224_132,9.44,fenóis,7;8,flexiveis,3,3,2,Oc1cccc(O)c1
+TR224_134,9.51,fenóis,13,ate 2 conformeros,1,1,1,Oc1ccc(-c2ccccc2)cc1
+TR224_135,9.59,fenóis,13,ate 2 conformeros,2,1,2,Oc1cccc(-c2ccccc2)c1
+TR224_136,9.65,fenóis,9,flexiveis,4,4,2,COc1cccc(O)c1
+TR224_137,9.82,fenóis,7,flexiveis,6,6,4,OCc1ccc(O)cc1
+TR224_138,9.83,fenóis,7,flexiveis,12,12,10,OCc1cccc(O)c1
+TR224_139,9.9,fenóis,7,flexiveis,4,4,3,CCc1cccc(O)c1
+TR224_140,9.92,fenóis,7,flexiveis,6,6,4,OCc1ccccc1O
+TR224_141,9.93,fenóis,13,flexiveis,4,4,1,Oc1ccccc1-c1ccccc1
+TR224_142,9.93,fenóis,9,ate 2 conformeros,2,2,2,COc1ccccc1O
+TR224_144,9.95,fenóis,7,ate 2 conformeros,1,1,1,Oc1ccc(F)cc1
+TR224_145,9.96,fenóis,7;8,ate 2 conformeros,2,2,1,Oc1ccc(O)cc1
+TR224_147,10.0,fenóis,7,ate 2 conformeros,2,2,2,CCc1ccc(O)cc1
+TR224_148,10.08,fenóis,8,ate 2 conformeros,2,2,1,Cc1cccc(O)c1
+TR224_149,10.19,fenóis,7,ate 2 conformeros,1,1,1,Cc1ccc(O)cc1
+TR224_150,10.2,fenóis,7,flexiveis,3,3,3,COc1ccc(O)cc1
+TR224_151,10.2,fenóis,7,flexiveis,6,6,2,CCc1ccccc1O
+TR224_152,10.28,fenóis,8,flexiveis,3,3,2,Cc1ccccc1O
+TR224_153+,0.28,anilinas,10,ate 2 conformeros,1,1,1,[NH3+]c1ccccc1[N+](=O)[O-]
+TR224_154+,0.98,anilinas,7,ate 2 conformeros,1,1,1,[NH3+]c1ccc([N+](=O)[O-])cc1
+TR224_155+,2.04,anilinas,10,flexiveis,3,3,2,[NH3+]c1ccccc1C(=O)O
+TR224_156+,2.1,anilinas,7,flexiveis,7,4,7,CCOC(=O)c1ccccc1[NH3+]
+TR224_157+,2.16,anilinas,7,flexiveis,4,4,4,COC(=O)c1ccccc1[NH3+]
+TR224_158+,2.3,anilinas,7,ate 2 conformeros,2,2,2,COC(=O)c1ccc([NH3+])cc1
+TR224_159+,2.32,anilinas,7,ate 2 conformeros,1,1,1,[NH3+]c1ccc(C(=O)O)cc1
+TR224_160+,2.38,anilinas,7,flexiveis,4,4,4,CCOC(=O)c1ccc([NH3+])cc1
+TR224_161+,2.45,anilinas,10,ate 2 conformeros,2,2,1,[NH3+]c1cccc([N+](=O)[O-])c1
+TR224_162+,2.62,anilinas,8,ate 2 conformeros,1,1,1,[NH3+]c1ccccc1Cl
+TR224_163+,2.96,anilinas,8,ate 2 conformeros,1,1,1,[NH3+]c1ccccc1F
+TR224_164+,3.05,anilinas,10,flexiveis,3,3,2,[NH3+]c1cccc(C(=O)O)c1
+TR224_165+,3.32,anilinas,8,ate 2 conformeros,1,1,1,[NH3+]c1cccc(Cl)c1
+TR224_166+,3.38,anilinas,8,ate 2 conformeros,1,1,1,[NH3+]c1cccc(F)c1
+TR224_167+,3.56,anilinas,7,flexiveis,4,4,4,COC(=O)c1cccc([NH3+])c1
+TR224_168+,3.78,anilinas,13,flexiveis,3,2,3,[NH3+]c1ccccc1-c1ccccc1
+TR224_169+,3.81,anilinas,7,ate 2 conformeros,1,1,1,[NH3+]c1ccc(Cl)cc1
+TR224_170+,4.05,anilinas,7,flexiveis,5,3,5,CSc1cccc([NH3+])c1
+TR224_171+,4.17,anilinas,8,flexiveis,3,3,2,[NH3+]c1cccc(O)c1
+TR224_172+,4.17,anilinas,7,flexiveis,5,4,5,CCOc1cccc([NH3+])c1
+TR224_173+,4.2,anilinas,9,ate 2 conformeros,2,2,2,COc1cccc([NH3+])c1
+TR224_174+,4.36,anilinas,7,flexiveis,3,3,3,C[Si](C)(C)c1ccc([NH3+])cc1
+TR224_175+,4.38,anilinas,8,ate 2 conformeros,2,2,2,Cc1ccccc1[NH3+]
+TR224_176+,4.4,anilinas,7,flexiveis,6,3,6,CSc1ccc([NH3+])cc1
+TR224_177+,4.47,anilinas,7,flexiveis,6,4,6,CCOc1ccccc1[NH3+]
+TR224_178+,4.49,anilinas,9,ate 2 conformeros,2,2,1,COc1ccccc1[NH3+]
+TR224_179+,4.52,anilinas,7,ate 2 conformeros,1,1,1,[NH3+]c1ccc(F)cc1
+TR224_180+,4.64,anilinas,7,flexiveis,5,5,4,C[Si](C)(C)c1cccc([NH3+])c1
+TR224_181+,4.67,anilinas,8,ate 2 conformeros,1,1,1,Cc1cccc([NH3+])c1
+TR224_182+,4.72,anilinas,8,ate 2 conformeros,2,2,2,[NH3+]c1ccccc1O
+TR224_183+,5.07,anilinas,7,ate 2 conformeros,1,1,1,Cc1ccc([NH3+])cc1
+TR224_184+,5.25,anilinas,7,flexiveis,4,2,4,CCOc1ccc([NH3+])cc1
+TR224_185+,5.29,anilinas,7,flexiveis,3,1,3,COc1ccc([NH3+])cc1
+TR224_186+,5.5,anilinas,7,ate 2 conformeros,1,1,1,[NH3+]c1ccc(O)cc1
+TR224_187,2.17,ác. benzoicos,12,ate 2 conformeros,2,2,1,O=C(O)c1ccccc1[N+](=O)[O-]
+TR224_188,2.94,ác. benzoicos,10,ate 2 conformeros,2,2,1,O=C(O)c1ccccc1Cl
+TR224_189,2.95,ác. benzoicos,9;12,flexiveis,5,5,2,O=C(O)c1ccccc1C(=O)O
+TR224_191,3.27,ác. benzoicos,10,flexiveis,3,2,3,O=C(O)c1ccccc1F
+TR224_192,3.45,ác. benzoicos,12,ate 2 conformeros,2,2,1,O=C(O)c1cccc([N+](=O)[O-])c1
+TR224_193,3.46,ác. benzoicos,9,flexiveis,3,3,3,CC(C)(C)c1ccccc1C(=O)O
+TR224_194,3.51,ác. benzoicos,9;12,ate 2 conformeros,1,1,1,O=C(O)c1ccc(C(=O)O)cc1
+TR224_195,3.54,ác. benzoicos,9;12,flexiveis,3,3,2,O=C(O)c1cccc(C(=O)O)c1
+TR224_196,3.77,ác. benzoicos,9,flexiveis,8,8,4,CCc1ccccc1C(=O)O
+TR224_197,3.83,ác. benzoicos,10,ate 2 conformeros,2,2,1,O=C(O)c1cccc(Cl)c1
+TR224_198,3.87,ác. benzoicos,10,ate 2 conformeros,2,2,1,O=C(O)c1cccc(F)c1
+TR224_199,3.91,ác. benzoicos,10,flexiveis,5,4,5,Cc1ccccc1C(=O)O
+TR224_200,3.99,ác. benzoicos,9,ate 2 conformeros,1,1,1,O=C(O)c1ccc(Cl)cc1
+TR224_201,4.08,ác. benzoicos,10,flexiveis,4,4,3,O=C(O)c1cccc(O)c1
+TR224_202,4.09,ác. benzoicos,11,flexiveis,3,3,2,COc1ccccc1C(=O)O
+TR224_203,4.09,ác. benzoicos,11,flexiveis,4,4,2,COc1cccc(C(=O)O)c1
+TR224_204,4.14,ác. benzoicos,9,ate 2 conformeros,1,1,1,O=C(O)c1ccc(F)cc1
+TR224_205,4.17,ác. benzoicos,9,flexiveis,8,8,4,CCOc1cccc(C(=O)O)c1
+TR224_206,4.21,ác. benzoicos,9,flexiveis,10,10,5,CCOc1ccccc1C(=O)O
+TR224_207,4.24,ác. benzoicos,9,ate 2 conformeros,2,2,2,Cc1cccc(C(=O)O)c1
+TR224_208,4.34,ác. benzoicos,9,ate 2 conformeros,1,1,1,Cc1ccc(C(=O)O)cc1
+TR224_209,4.35,ác. benzoicos,9,ate 2 conformeros,2,2,1,CC(C)c1ccc(C(=O)O)cc1
+TR224_210,4.35,ác. benzoicos,9,ate 2 conformeros,2,2,2,CCc1ccc(C(=O)O)cc1
+TR224_211,4.45,ác. benzoicos,9,flexiveis,4,4,2,CCOc1ccc(C(=O)O)cc1
+TR224_212,4.47,ác. benzoicos,11,ate 2 conformeros,2,2,1,COc1ccc(C(=O)O)cc1
+TR224_213,4.58,ác. benzoicos,10,ate 2 conformeros,1,1,1,O=C(O)c1ccc(O)cc1
+TR224_214,4.92,ác. benzoicos,9,ate 2 conformeros,2,1,2,O=C(O)c1ccc([N+](=O)[O-])cc1
+TR224_215,9.9,C–H (cetonas etc.),9,flexiveis,6,6,2,CC(=O)C1c2ccccc2-c2ccccc21
+TR224_216,10.4,C–H (cetonas etc.),3,flexiveis,18,18,1,O=CC(c1ccccc1)c1ccccc1
+TR224_217,10.5,C–H (cetonas etc.),9,flexiveis,6,6,2,CSC(=O)C1c2ccccc2-c2ccccc21
+TR224_218,11.5,C–H (cetonas etc.),9,flexiveis,6,6,1,COC(=O)C1c2ccccc2-c2ccccc21
+TR224_219,13.1,C–H (cetonas etc.),3,flexiveis,4,4,1,O=CCc1ccccc1
+TR224_220,14.8,C–H (cetonas etc.),3,flexiveis,14,14,3,CC(=O)NCC(=O)c1ccc(C)cc1
+TR224_221,16.7,C–H (cetonas etc.),3,ate 2 conformeros,1,1,1,CC=O
+TR224_222,18.3,C–H (cetonas etc.),3,flexiveis,3,3,1,CC(=O)c1ccccc1
+TR224_223,19.2,C–H (cetonas etc.),3,ate 2 conformeros,2,2,2,CC(=O)c1ccc(C)cc1

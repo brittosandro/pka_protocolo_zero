@@ -1,0 +1,10 @@
+com confôrmeros: 40 moléculas; comparadas: 33; fora: TR224_038 TR224_039 TR224_044 TR224_048 TR224_106 TR224_112 TR224_220
+
+Estrutura única e confôrmeros, CFER das 82 (reducao: ganho no MAD com confôrmeros, IC 95%)
+formula      base coeficientes  n  MAD_unica  RMSD_unica  R2_unica  MAD_conformeros  RMSD_conformeros  R2_conformeros  reducao  ic_inf  ic_sup
+  nossa        82       unicos 33       2.94        3.26      0.46             2.89              3.23            0.47     0.05   -0.06    0.18
+  nossa        82 por elemento 33       2.75        3.20      0.48             2.67              3.10            0.51     0.08   -0.06    0.25
+  nossa       113 por elemento 33       2.60        3.09      0.51             2.54              2.98            0.55     0.06   -0.05    0.19
+ Pracht        82 por elemento 33       2.07        2.29      0.73             2.06              2.27            0.74     0.01   -0.10    0.17
+ Pracht       113 por elemento 33       1.98        2.20      0.75             1.99              2.19            0.76    -0.00   -0.10    0.13
+ Pracht publicado por elemento 33       2.03        2.28      0.74             1.97              2.22            0.75     0.06   -0.09    0.26

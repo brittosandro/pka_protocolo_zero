@@ -1,0 +1,31 @@
+base,formula,coeficientes,classe,n,erro_medio,MAD
+82,nossa,unicos,C–H (cetonas etc.),8,-1.7184,1.8051
+82,nossa,unicos,aminas,22,-4.8822,4.8822
+82,nossa,unicos,anilinas,34,-4.0620,4.0620
+82,nossa,unicos,azinas/imidazóis,18,-0.6467,0.8622
+82,nossa,unicos,fenóis,35,3.0515,3.0552
+82,nossa,unicos,tiofenóis,10,-2.2544,2.2544
+82,nossa,unicos,tióis,7,-4.1017,4.1017
+82,nossa,unicos,ác. benzoicos,27,2.6772,2.6772
+82,nossa,unicos,ác. carboxílicos,22,1.2048,1.6193
+82,nossa,unicos,álcoois,11,1.6673,2.1365
+113,Pracht,por elemento,C–H (cetonas etc.),8,-0.5249,1.5747
+113,Pracht,por elemento,aminas,22,-2.9731,2.9731
+113,Pracht,por elemento,anilinas,34,-1.5394,1.5727
+113,Pracht,por elemento,azinas/imidazóis,18,0.0348,0.7644
+113,Pracht,por elemento,fenóis,35,2.0365,2.1165
+113,Pracht,por elemento,tiofenóis,10,4.5328,4.5328
+113,Pracht,por elemento,tióis,7,4.5265,4.5265
+113,Pracht,por elemento,ác. benzoicos,27,2.0812,2.0812
+113,Pracht,por elemento,ác. carboxílicos,22,0.7007,1.2979
+113,Pracht,por elemento,álcoois,11,1.9687,2.3339
+publicado,Pracht,por elemento,C–H (cetonas etc.),8,-2.8804,2.9716
+publicado,Pracht,por elemento,aminas,22,-2.0572,2.0800
+publicado,Pracht,por elemento,anilinas,34,-1.5689,1.6596
+publicado,Pracht,por elemento,azinas/imidazóis,18,0.8857,1.1033
+publicado,Pracht,por elemento,fenóis,35,1.7574,1.9517
+publicado,Pracht,por elemento,tiofenóis,10,1.3662,1.5261
+publicado,Pracht,por elemento,tióis,7,-0.4351,0.6483
+publicado,Pracht,por elemento,ác. benzoicos,27,1.9590,1.9590
+publicado,Pracht,por elemento,ác. carboxílicos,22,0.6617,1.3004
+publicado,Pracht,por elemento,álcoois,11,2.9728,3.3185

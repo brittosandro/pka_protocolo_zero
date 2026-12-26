@@ -1,0 +1,28 @@
+TR224: 202 moléculas; PKA74 com pKa de 0 a 20: 56
+
+Erro médio da LFER das 82, por átomo que perde o próton
+atomo  n_82  erro_82_LOO  n_0_20  erro_0_20_LOO  n_TR224  erro_TR224
+    O    43         1.05      32           1.43       95        2.21
+    N    22        -1.81      18          -1.81       74       -3.77
+    C    17        -0.41       6          -0.98        9       -1.63
+    S     0            -       0              -       24       -3.51
+
+Valor p de cada termo (abaixo de 0,05: improvável por acaso)
+conjunto  atomo  carga  atomo_ja_com_carga  carga_ja_com_atomo
+      82 0.0230 0.2106              0.0508              0.9436
+  0 a 20 0.0002 0.0008              0.0006              0.0690
+
+Faixa de treinamento e termo extra (56 de pKa 0 a 20 em LOO; TR224, 202)
+treinamento         termo  LOO_0_20_MAD  LOO_0_20_RMSD  LOO_0_20_R2  LOO_0_20_erro_medio  TR224_MAD  TR224_RMSD  TR224_R2  TR224_erro_medio
+         82     sem termo          2.54           3.01         0.67                 0.13       3.02        3.42      0.19             -0.83
+         82         átomo          2.09           2.56         0.76                 0.14       2.19        2.64      0.52             -0.81
+         82         carga          2.40           2.84         0.71                 0.02       2.74        3.12      0.33             -0.69
+         82 átomo + carga          2.11           2.58         0.76                 0.15       2.19        2.64      0.52             -0.80
+     0 a 20     sem termo          1.95           2.26         0.81                -0.00       2.01        2.40      0.60             -0.55
+     0 a 20         átomo          1.57           1.94         0.86                -0.01       1.52        1.86      0.76             -0.63
+     0 a 20         carga          1.86           2.13         0.84                 0.01       1.72        2.01      0.72             -0.18
+     0 a 20 átomo + carga          1.62           1.93         0.86                 0.01       1.47        1.78      0.78             -0.44
+
+Redução do MAD ao treinar só na faixa, nas mesmas 56 moléculas (IC 95%)
+ n  reducao  ic_inf  ic_sup
+56     0.59    0.21    0.97

@@ -14,7 +14,9 @@ Cada espécie é representada por **uma única estrutura**, sem busca conformaci
 - [Arquivos de saída](#arquivos-de-saída)
 - [Do resultado ao pKa](#do-resultado-ao-pka)
 - [Resultados nas 82 moléculas](#resultados-nas-82-moléculas)
+- [Teste externo e análises](#teste-externo-e-análises)
 - [Limitações](#limitações)
+- [Licença](#licença)
 
 ## Em resumo: o que rodar
 
@@ -23,9 +25,11 @@ Cada espécie é representada por **uma única estrutura**, sem busca conformaci
 | 1 | Colocar um `.xyz` por ácido em uma pasta | Pasta de entrada |
 | 2 | Rodar `calc_energias.py` | Cálculos, `relatorio.csv` e `fitting_data.csv` |
 | 3 | Conferir `relatorio.csv` | Quais moléculas são utilizáveis |
-| 4 | Opcional: rodar `ajustar_emod_gama_pka.py` | E_mod, Γ e pKa de cada molécula |
+| 4 | Rodar `prever_pka.py` | pKa previsto de cada molécula, com os parâmetros das 82 |
 
-O script tando faz os cálculos quanto extrai os dados. Observe que o passo 2 já extrai tudo ao final.
+O `calc_energias.py` tanto faz os cálculos quanto extrai os dados: o passo 2 já grava as tabelas ao final.
+
+Para refazer os ajustes e as análises, do começo ao fim, siga o **[ROTEIRO.md](ROTEIRO.md)**.
 
 ## Conteúdo
 
@@ -33,9 +37,16 @@ O script tando faz os cálculos quanto extrai os dados. Observe que o passo 2 j�
 |---|---|
 | `calc_energias.py` | Script principal: cálculos, conferências e extração dos dados |
 | `ajustar_emod_gama_pka.py` | Ajusta E_mod e os polinômios de pKa a partir da tabela |
+| `prever_pka.py` | Prevê o pKa de moléculas novas, com os parâmetros das 82 fixos |
+| [`ROTEIRO.md`](ROTEIRO.md) | Sequência de comandos para reproduzir todas as análises |
+| [`DADOS.md`](DADOS.md) | Origem e licença dos dados de terceiros |
+| `analises/` | Scripts das análises, valores de referência e saídas |
+| `calculos/` | Scripts que refazem os cálculos de todos os conjuntos |
 | `geometrias/` | Geometrias iniciais dos 82 ácidos |
+| `teste_externo/TR224/` | Geometrias e pKa experimental das 207 moléculas do teste externo |
+| `geometrias_emod/` | Geometrias dos 74 ácidos a mais usados no ajuste do E_mod |
 | `dados/PKA74_exp.csv` | pKa experimental dos 82 ácidos |
-| `resultados_82/` | Tabelas da rodada de referência com as 82 moléculas |
+| `resultados_82/`, `resultados_TR224/`, `resultados_ecorr_31/`, `resultados_resto_43/`, `resultados_TR224_conf/` | Tabelas de referência de cada conjunto |
 
 ## Instalação
 
@@ -55,7 +66,7 @@ Informe o **caminho completo** do ORCA, necessário para rodar em paralelo. Para
 export ORCA=/caminho/para/orca
 ```
 
-O script de ajuste (passo 4) também precisa de `numpy` e `pandas`:
+A previsão (passo 4), o ajuste e as análises também precisam de `numpy` e `pandas`:
 
 ```bash
 pip install -r requirements.txt
@@ -219,13 +230,23 @@ Em `ACIDcalc/` e `BASEcalc/`, os arquivos principais são `xtbopt.xyz` (geometri
 | `ACIDcalc_missing_atom_charge` | Carga do H ácido, no ácido |
 | `ACIDcalc_bonded_atom_charge` | Carga de X, no ácido |
 | `BASEcalc_bonded_atom_charge` | Carga de X, na base |
-| `bo` | Ordem de ligação de **Mayer** da ligação H–X no ácido |
+| `Delta_wbo` | BO: ordem de ligação de **Mayer** da ligação H–X no ácido |
 
-Apesar do nome, `Delta_wbo` não é uma variação de ordens de Wiberg: contém a ordem de Mayer.
+Apesar do nome, `Delta_wbo` não é uma variação de ordens de Wiberg: contém a ordem de Mayer, chamada de BO nas equações abaixo.
 
 ## Do resultado ao pKa
 
-Para reproduzir o ajuste das 82 moléculas:
+### Prever o pKa de moléculas novas
+
+```bash
+python3 prever_pka.py --dados PASTA_NOVA/fitting_data.csv --saida PASTA_NOVA/previsao.csv
+```
+
+Os coeficientes do E_mod e os polinômios vêm só das 82 moléculas, e as moléculas novas nunca entram no ajuste. O pKa recomendado está na coluna `pKa_LFER_corr`, e a coluna `extrapolacao` marca as moléculas fora do intervalo de Γ das 82.
+
+Se houver pKa experimental, acrescente `--exp ARQUIVO.csv`, com as colunas `acid,pka_exp`. O script calcula os erros e grava as métricas em `previsao_metricas.csv`.
+
+### Refazer o ajuste das 82
 
 ```bash
 python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida emod_gama_pka.csv
@@ -249,7 +270,7 @@ em que ΔG é a energia livre da base menos a do ácido e BO é a ordem de Mayer
 - O pKa experimental vem de `dados/PKA74_exp.csv`. Para outro conjunto, use `--exp` com um CSV de colunas `acid,pka_exp`.
 - São necessárias pelo menos 10 moléculas com pKa experimental.
 
-**O ajuste é refeito a cada execução.** Por isso, este script descreve o conjunto usado e não prevê o pKa de moléculas novas. A previsão com parâmetros fixos ainda não está implementada.
+**O ajuste é refeito a cada execução.** Por isso, este script descreve o conjunto usado. Para moléculas novas, use `prever_pka.py`.
 
 ## Resultados nas 82 moléculas
 
@@ -260,7 +281,7 @@ As métricas dos ajustes são de dois tipos:
 - **Treinamento:** calculadas nas mesmas 82 moléculas usadas para ajustar E_mod e os polinômios. Medem a qualidade do ajuste, e não a capacidade de prever moléculas novas.
 - **Validação cruzada (leave-one-out):** cada molécula é prevista por um modelo ajustado só com as outras 81, incluindo o E_mod. Estima o erro em moléculas semelhantes às do conjunto.
 
-Não há um conjunto de teste externo. MAD e RMSD estão em unidades de pKa.
+O teste em moléculas de fora do conjunto está na [seção seguinte](#teste-externo-e-análises). MAD e RMSD estão em unidades de pKa.
 
 **Γ corrigido**
 
@@ -286,15 +307,28 @@ Não há um conjunto de teste externo. MAD e RMSD estão em unidades de pKa.
 
 O ajuste recomendado é o LFER com Γ corrigido, que tem o melhor R², MAD e RMSD na validação cruzada. Os polinômios de grau maior melhoram as métricas de treinamento, mas não as de validação cruzada, o que indica sobreajuste.
 
+## Teste externo e análises
+
+O protocolo foi aplicado a 207 moléculas da base TR224, com os parâmetros das 82 fixos. No ajuste recomendado, o MAD é 3,03, o RMSD, 3,43 e o R², 0,19.
+
+O [ROTEIRO.md](ROTEIRO.md) refaz esse teste e as análises que explicam o erro. Os principais resultados:
+
+- **O erro é sistemático.** O pKa sai alto demais nos O–H e baixo demais nos N–H, S–H e C–H.
+- **A fórmula do E_mod é o que mais pesa.** Com coeficientes por elemento e a fórmula de Pracht e Grimme, o MAD cai de 2,90 para 1,86 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.
+- **Confôrmeros mudam pouco o erro médio:** no máximo 0,08 no MAD, em 33 moléculas.
+
+A TR224 orientou as escolhas e, por isso, é um teste exploratório.
+
 ## Limitações
 
 - **Uma única estrutura.** O resultado depende da geometria inicial. Para moléculas flexíveis, é preferível um protocolo com busca conformacional.
-- **Precisão.** No LFER com Γ corrigido, o erro médio absoluto é de 3,0 unidades de pKa no treinamento e de 3,2 na validação cruzada. Pode ser maior em classes de moléculas pouco representadas nas 82.
+- **Precisão.** No LFER com Γ corrigido, o erro médio absoluto é de 3,0 unidades de pKa no treinamento, de 3,2 na validação cruzada e de 3,0 no teste externo. Varia muito com a classe: na TR224, vai de cerca de 1 nas azinas e imidazóis a 5 nas aminas. As 82 não têm ácidos S–H.
 - **Sítio de desprotonação.** É o de menor energia em GFN2. Confira se corresponde ao sítio experimental.
 - **Só singletos.** Radicais e outras espécies de camada aberta não são tratados.
 - **Só água.** O solvente está fixo no script.
-- **Sem previsão para moléculas novas.** O script calcula as energias e os descritores delas, mas ainda não o pKa.
 
 ## Licença
 
-GPL-3.0. Ver [LICENSE](LICENSE).
+O código está sob a GPL-3.0. Ver [LICENSE](LICENSE).
+
+As geometrias iniciais e os pKa experimentais vêm do material suplementar de [Pracht e Grimme (2021)](https://doi.org/10.1021/acs.jpca.1c03463), sob a licença CC BY-NC 4.0, que não permite uso comercial. Ver [DADOS.md](DADOS.md).

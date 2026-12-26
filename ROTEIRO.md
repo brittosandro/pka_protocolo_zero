@@ -1,0 +1,234 @@
+# Roteiro: como reproduzir as análises
+
+Este roteiro refaz, em ordem, todas as análises do protocolo zero: o ajuste nas 82 moléculas, o teste externo na TR224, a origem do erro, a comparação das fórmulas do E_mod e o efeito dos confôrmeros.
+
+Há dois níveis. Os dois terminam na mesma conferência automática, que compara 576 valores com os de referência.
+
+| Nível | O que refaz | Precisa de | Tempo |
+|---|---|---|---|
+| **A** | Ajustes, previsões e tabelas, a partir das energias já calculadas | Python, `numpy` e `pandas` | Menos de 1 minuto |
+| **B** | Também os cálculos de xtb, CREST e ORCA | Os três programas | Cerca de 1 h 30 min, mais 2 h 40 min para os confôrmeros |
+
+- [Preparação](#preparação)
+- [Nível A: a partir das tabelas](#nível-a-a-partir-das-tabelas)
+- [O que cada passo mostra](#o-que-cada-passo-mostra)
+- [Nível B: refazer os cálculos](#nível-b-refazer-os-cálculos)
+- [Conjuntos de moléculas](#conjuntos-de-moléculas)
+- [Cuidados ao interpretar](#cuidados-ao-interpretar)
+
+## Preparação
+
+```bash
+git clone https://github.com/brittosandro/pka_protocolo_zero.git
+cd pka_protocolo_zero
+pip install -r requirements.txt
+```
+
+Todos os comandos abaixo partem da pasta `pka_protocolo_zero`.
+
+## Nível A: a partir das tabelas
+
+Um comando roda os sete passos e a conferência:
+
+```bash
+bash analises/rodar_analises.sh
+```
+
+A última linha deve ser `Todos os 576 valores conferem.` As tabelas (`.csv`) e o texto de cada passo (`.txt`) ficam em `analises/saidas/`, que já vem com as saídas de referência.
+
+Para rodar um passo de cada vez, nesta ordem:
+
+```bash
+# 1. Ajuste do E_mod e dos polinômios nas 82
+python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida analises/saidas/1_emod_gama_pka.csv
+
+# 2. Previsão da TR224 com os parâmetros das 82 fixos
+python3 prever_pka.py --dados resultados_TR224/fitting_data.csv --exp teste_externo/TR224/pKa_exp.csv --saida analises/saidas/2_previsao_TR224.csv
+
+# 3. Origem do erro: átomo que perde o próton e faixa de pKa
+python3 analises/3_atomo_e_faixa.py
+
+# 4. Reprodução do artigo e limite do DFT/SMD
+python3 analises/4_modelo_publicado.py
+
+# 5. Comparação das fórmulas e das bases do E_mod
+python3 analises/5_comparar_emod.py
+
+# 6. Robustez da base de ajuste
+python3 analises/6_robustez.py
+
+# 7. Estrutura única ou confôrmeros
+python3 analises/7_conformeros.py
+
+# Conferência com os valores de referência
+python3 analises/conferir.py
+```
+
+| Passo | Lê | Grava em `analises/saidas/` |
+|---|---|---|
+| 1 | `resultados_82/`, `dados/PKA74_exp.csv` | `1_emod_gama_pka.csv` |
+| 2 | `resultados_82/`, `resultados_TR224/`, `teste_externo/TR224/pKa_exp.csv` | `2_previsao_TR224.csv` e `2_previsao_TR224_metricas.csv` |
+| 3 | os mesmos do passo 2 | `3_erro_por_atomo.csv`, `3_valores_p.csv`, `3_faixa_e_termo.csv`, `3_reducao_do_MAD.csv` |
+| 4 | os mesmos do passo 2 | `4_modelo_publicado.csv`, `4_dft_direto.csv` |
+| 5 e 6 | os mesmos, mais `resultados_ecorr_31/` e `resultados_resto_43/` | `5_comparacao.csv`, `5_coeficientes.csv`, `5_erros_por_molecula.csv`, `5_classes.csv`, `5_reducao_do_MAD.csv`; `6_robustez.csv` |
+| 7 | os mesmos, mais `resultados_TR224_conf/` | `7_conformeros.csv`, `7_previsoes.csv` |
+
+## O que cada passo mostra
+
+MAD e RMSD em unidades de pKa. Erro = previsto − experimental. LFER é a reta e CFER, o polinômio cúbico. LOO (*leave-one-out*) indica que cada molécula foi prevista sem participar dos ajustes.
+
+### 1. Ajuste nas 82
+
+LFER com E_mod: MAD de 3,03 no treinamento e de 3,22 em LOO. As tabelas completas estão no [README](README.md#resultados-nas-82-moléculas).
+
+### 2. Teste externo na TR224
+
+| Ajuste | n | MAD | RMSD | R² | Erro médio |
+|---|---|---|---|---|---|
+| LFER | 207 | 3,03 | 3,43 | 0,19 | −0,85 |
+| LFER | 202 | 3,02 | 3,42 | 0,19 | −0,83 |
+| CFER | 207 | 2,92 | 3,30 | 0,25 | −0,63 |
+| CFER | 202 | 2,92 | 3,30 | 0,25 | −0,61 |
+
+As 202 são as 207 sem as cinco em que o cálculo retirou o próton de outro átomo.
+
+### 3. O erro depende do átomo e da faixa de pKa
+
+A LFER das 82 erra para cima nos O–H (+2,21 em média na TR224) e para baixo nos N–H (−3,77), S–H (−3,51) e C–H (−1,63). Nas 82, em LOO, os sinais são os mesmos para O, N e C.
+
+| Treinamento | Termo por átomo | MAD em LOO, 56 moléculas de pKa 0 a 20 | MAD na TR224 (202) |
+|---|---|---|---|
+| 82 | não | 2,54 | 3,02 |
+| 82 | sim | 2,09 | 2,19 |
+| pKa de 0 a 20 | não | 1,95 | 2,01 |
+| pKa de 0 a 20 | sim | 1,57 | 1,52 |
+
+Os modelos treinados na faixa de 0 a 20 só valem dentro dela.
+
+### 4. Os cálculos reproduzem o artigo
+
+Modelo publicado por Pracht e Grimme (2021), aplicado aos cálculos daqui sem nenhum reajuste:
+
+| Conjunto | MAD / RMSD, artigo | MAD / RMSD, aqui |
+|---|---|---|
+| PKA74 (82) | 2,79 / 3,68 | 2,79 / 3,72 |
+| TR224 (artigo: 224; aqui: 207) | 1,75 / 2,16 | 1,78 / 2,10 |
+
+Com a energia DFT/SMD no lugar do E_mod, o MAD na TR224 sem os S–H é 1,86, e nos S–H, 3,70. É o limite de qualquer E_mod ajustado a essa referência.
+
+### 5. A fórmula do E_mod é o que mais pesa
+
+- **Fórmula nossa:** usa a ordem de Mayer da ligação H–X no ácido (BO).
+- **Fórmula Pracht:** usa ΔBO, a soma das ordens de Wiberg do átomo X no ácido menos a da base, e coeficientes próprios de cada elemento.
+
+Erro na TR224, com a CFER sempre ajustada às mesmas 82:
+
+| Fórmula | Base de ajuste do E_mod | Coeficientes | Sem S–H (177): MAD / RMSD / R² | S–H (17): MAD | 82 em LOO: MAD / RMSD |
+|---|---|---|---|---|---|
+| Nossa | 82 | únicos | 2,90 / 3,30 / 0,29 | 3,02 | 3,34 / 4,54 |
+| Nossa | 113 | únicos | 3,25 / 3,67 / 0,12 | 0,92 | 3,44 / 4,71 |
+| Nossa | 164 | únicos | 3,27 / 3,59 / 0,16 | 2,26 | 3,90 / 5,41 |
+| Nossa | 82 | por elemento | 2,26 / 2,70 / 0,52 | – | 3,21 / 4,94 |
+| Nossa | 113 | por elemento | 2,18 / 2,62 / 0,55 | 4,62 | 2,76 / 3,98 |
+| Nossa | 164 | por elemento | 2,21 / 2,65 / 0,54 | 4,33 | 2,84 / 4,00 |
+| Pracht | 82 | por elemento | 1,92 / 2,18 / 0,69 | – | 3,32 / 5,16 |
+| Pracht | 113 | por elemento | 1,86 / 2,12 / 0,70 | 4,53 | 2,93 / 4,11 |
+| Pracht | 164 | por elemento | 1,90 / 2,16 / 0,69 | 4,34 | 2,98 / 4,15 |
+| Pracht | publicado (171, COSMO-RS) | por elemento | 1,88 / 2,18 / 0,69 | 1,16 | 3,06 / 4,13 |
+
+"–": as 82 não têm ácidos S–H, e não há coeficientes para eles.
+
+O passo também compara os modelos com a LFER, mede o erro de energia, separa o erro por classe química e dá o intervalo de 95% das diferenças de MAD.
+
+### 6. O resultado não depende de poucas moléculas
+
+Sem as cinco moléculas com `AVISO` da base de 113, o MAD na TR224 (177) passa de 1,86 para 1,89. Na base de 164, `cyclononyl` responde por quase toda a diferença entre 1,85 e 1,90.
+
+### 7. Confôrmeros mudam pouco o erro médio
+
+Nas 33 moléculas comparadas, o MAD muda no máximo 0,08. Com a fórmula Pracht e a base de 113, é 1,98 com uma estrutura e 1,99 com confôrmeros. Há exceções individuais entre as moléculas muito flexíveis.
+
+## Nível B: refazer os cálculos
+
+Precisa de xtb 6.7.1, CREST 3.0.2 e ORCA 6.0.1. Veja a [instalação](README.md#instalação). Outras versões podem dar valores um pouco diferentes.
+
+**1. Indique o ORCA.** É a única variável necessária, em todos os passos:
+
+```bash
+export ORCA=/caminho/completo/do/orca
+```
+
+**2. Rode os quatro conjuntos do protocolo zero:**
+
+```bash
+bash calculos/rodar_calculos.sh protocolo_zero
+```
+
+Ou um de cada vez:
+
+| Comando | Moléculas | Tempo na rodada de referência |
+|---|---|---|
+| `bash calculos/rodar_calculos.sh 82` | 82 da PKA74 | 15 min |
+| `bash calculos/rodar_calculos.sh TR224` | 207 da TR224 | 1 h 05 min |
+| `bash calculos/rodar_calculos.sh ecorr_31` | 31 ácidos C–H e S–H | 5 min |
+| `bash calculos/rodar_calculos.sh resto_43` | 43 ácidos de P, Si, Cl, F e C | 8 min |
+
+**3. Rode os confôrmeros.** Esta parte não é o protocolo zero: usa os scripts de busca conformacional de outro repositório, que deve ficar ao lado deste.
+
+```bash
+git clone https://github.com/brittosandro/pka_dataset_calcs.git ../pka_dataset_calcs
+bash calculos/rodar_calculos.sh TR224_conf
+```
+
+São 40 moléculas, em cerca de 2 h 40 min com 6 núcleos no CREST. Para usar outro número, defina `CREST_THREADS`. A versão dos scripts testada é a do commit `231ae0f`.
+
+**4. Confira os status** em `resultados/CONJUNTO/relatorio.csv`. Moléculas com `REVISAR` ou `FALHA` não entram nas tabelas.
+
+**5. Reúna as tabelas, refaça as análises e confira:**
+
+```bash
+python3 calculos/montar_tabelas.py
+bash analises/rodar_analises.sh resultados/tabelas resultados/analises
+```
+
+- Se um cálculo parar no meio, rode o mesmo comando: o que já terminou não é refeito.
+- Os cálculos e as tabelas novas ficam em `resultados/`, que o git ignora. As tabelas de referência não são alteradas.
+- Pequenas diferenças são normais em uma rodada nova. Para aceitá-las na conferência: `python3 analises/conferir.py --saidas resultados/analises --tolerancia 0.05`.
+- O ORCA usa 6 processos de 2200 MB. Para mudar no protocolo zero: `PROCS=4 MAXCORE=2000 bash calculos/rodar_calculos.sh 82`.
+
+## Conjuntos de moléculas
+
+**Para ajustar o E_mod**
+
+| Base | Composição | O | N | C | S | P, Si, Cl, F |
+|---|---|---|---|---|---|---|
+| 82 | PKA74 | 43 | 22 | 17 | 0 | 0 |
+| 113 | 82 + `ecorr_31` | 43 | 22 | 29 | 19 | 0 |
+| 164 | 113 + 8 da TR224 + `resto_43` | 43 | 22 | 32 | 26 | 15, 11, 9, 6 |
+
+O artigo cita 171 moléculas, mas os arquivos publicados com ele têm 165. Ficou fora também `sih3cn`, porque o protocolo zero transforma a base dela em outra molécula.
+
+O `resto_43` usa `calculos/calc_resto_43.py`, que chama o `calc_energias.py` com dois ajustes técnicos: oito bases partem da geometria do artigo, e em duas moléculas o reconhecimento de simetria do xtb é desligado.
+
+**Para avaliar**
+
+| n | Definição | Passos |
+|---|---|---|
+| 207 | TR224 calculada: as 224 menos 13 que já estão nas 82 e 4 repetidas ou com pKa e geometria de prótons diferentes | 2 e 4 |
+| 202 | Sem as 5 em que o próton saiu de outro átomo | 2 e 3 |
+| 177 | Das 202, sem as 8 que estão na base do artigo e sem os S–H | 4, 5 e 6 |
+| 17 | Os S–H, com as mesmas exclusões | 4, 5 e 6 |
+| 33 | Das 40 com confôrmeros, sem 6 S–H e sem `TR224_220`, em que o próton saiu de outro átomo | 7 |
+
+O polinômio de pKa é sempre ajustado às 82. Nenhum pKa da TR224 entra em qualquer ajuste.
+
+## Cuidados ao interpretar
+
+- **A TR224 é um teste exploratório.** Os pKa dela não entram nos ajustes, mas os erros orientaram as perguntas e as escolhas. O desempenho em moléculas novas pode ser pior.
+- **Base de 164.** Oito moléculas da TR224 entram no ajuste do E_mod, com as energias e não com o pKa. Por isso, elas saem da avaliação de todos os modelos.
+- **Só o modelo do passo 2 prevê moléculas novas aqui.** O `prever_pka.py` usa a fórmula nossa, com coeficientes únicos. Os outros modelos estão só nas análises.
+- **S–H.** Os modelos por elemento ajustados com SMD superestimam o pKa em mais de 4 unidades. O MAD baixo da fórmula nossa com 113 moléculas vem de compensação de erros.
+- **Origem dos descritores.** Nas tabelas de referência, as energias e as cargas de X vêm dos cálculos originais. As ordens de Wiberg da maioria das moléculas vêm de uma repetição da etapa do xtb, com as mesmas versões. Nela, a energia GFN2 coincide com a original em 0,1 kcal/mol, exceto em 2 das 82 e 7 das 207 (no máximo 1,5 kcal/mol).
+- **Limite das ordens de ligação.** O xtb só grava as maiores que 0,1. Quando uma fica perto desse valor, uma pequena mudança de geometria pode alterar o pKa previsto.
+
+As fontes dos dados e as licenças estão em [DADOS.md](DADOS.md).

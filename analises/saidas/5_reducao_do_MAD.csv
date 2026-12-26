@@ -1,0 +1,13 @@
+base_de,formula_de,coeficientes_de,base_para,formula_para,coeficientes_para,medida,n,reducao,ic_inf,ic_sup
+82,nossa,unicos,82,nossa,por elemento,LFER,177,0.2857,0.0980,0.4738
+82,nossa,unicos,82,nossa,por elemento,CFER,177,0.6437,0.4734,0.8206
+82,nossa,por elemento,82,Pracht,por elemento,LFER,177,0.3949,0.2451,0.5518
+82,nossa,por elemento,82,Pracht,por elemento,CFER,177,0.3423,0.2052,0.4868
+82,Pracht,por elemento,113,Pracht,por elemento,LFER,177,0.0495,0.0330,0.0668
+82,Pracht,por elemento,113,Pracht,por elemento,CFER,177,0.0540,0.0330,0.0780
+113,Pracht,por elemento,publicado,Pracht,por elemento,LFER,177,0.1245,0.0007,0.2409
+113,Pracht,por elemento,publicado,Pracht,por elemento,CFER,177,-0.0136,-0.1247,0.0898
+164,nossa,unicos,82,nossa,unicos,LFER,177,0.6762,0.4964,0.8594
+164,nossa,unicos,82,nossa,unicos,CFER,177,0.3649,0.2031,0.5303
+164,Pracht,por elemento,publicado,Pracht,por elemento,LFER,177,0.1287,0.0164,0.2349
+164,Pracht,por elemento,publicado,Pracht,por elemento,CFER,177,0.0194,-0.0796,0.1123

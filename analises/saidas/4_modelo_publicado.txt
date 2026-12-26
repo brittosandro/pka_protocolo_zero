@@ -1,0 +1,11 @@
+
+E_mod e CFER publicados, sem reajuste
+conjunto   n  MAD  RMSD   R2  erro_medio   DP
+   PKA74  82 2.79  3.72 0.92       -0.00 3.72
+   TR224 207 1.78  2.10 0.70        0.24 2.09
+
+DFT/SMD direto, sem E_mod (CFER das 82)
+      conjunto   n  MAD  RMSD    R2  erro_medio   DP
+ TR224 sem S-H 177 1.86  2.18  0.69       -0.11 2.18
+     TR224 S-H  17 3.70  3.93 -3.68        3.70 1.33
+TR224 completa 207 2.13  2.54  0.55        0.39 2.51

@@ -1,0 +1,133 @@
+treinamento: 82 moléculas; previsão: 207 moléculas novas
+E_mod_TB (hartree): c0 = 0.247450, c1 = 0.006775, c2 = 0.016480, c3 = 0.023903, c4 = 0.077694
+LFER recomendado: pKa = 0.76796 * Gama_corr + (-151.9180)
+previsões em analises/saidas/2_previsao_TR224.csv
+
+ATENÇÃO: próton removido de outro átomo em 5: o pKa experimental não corresponde à base calculada
+  TR224_019+ TR224_021+ TR224_028 TR224_040 TR224_103
+
+TESTE EXTERNO (erro = previsto - experimental)
+
+todas: 207 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.072   3.21   3.66       -0.44
+  QFER  sem_corr     0.145   3.01   3.52       -0.69
+  CFER  sem_corr     0.250   2.87   3.29       -0.44
+  4FER  sem_corr     0.392   2.50   2.97       -0.58
+  5FER  sem_corr     0.357   2.48   3.05       -0.75
+  6FER  sem_corr     0.393   2.39   2.96       -0.74
+  LFER  corr         0.187   3.03   3.43       -0.85  <- recomendado
+  QFER  corr         0.183   3.04   3.44       -0.83
+  CFER  corr         0.247   2.92   3.30       -0.63
+  4FER  corr         0.350   2.69   3.07       -0.75
+  5FER  corr         0.286   2.77   3.22       -1.03
+  6FER  corr         0.363   2.60   3.04       -0.96
+
+todas, sem outro sitio: 202 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.064   3.23   3.68       -0.44
+  QFER  sem_corr     0.139   3.03   3.53       -0.69
+  CFER  sem_corr     0.241   2.89   3.32       -0.44
+  4FER  sem_corr     0.386   2.52   2.98       -0.57
+  5FER  sem_corr     0.356   2.47   3.06       -0.75
+  6FER  sem_corr     0.392   2.39   2.97       -0.74
+  LFER  corr         0.193   3.02   3.42       -0.83  <- recomendado
+  QFER  corr         0.189   3.03   3.43       -0.81
+  CFER  corr         0.250   2.92   3.30       -0.61
+  4FER  corr         0.353   2.69   3.06       -0.73
+  5FER  corr         0.294   2.76   3.20       -1.02
+  6FER  corr         0.369   2.59   3.03       -0.95
+
+grupo: ate 2 conformeros: 98 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.043   3.11   3.55       -0.50
+  QFER  sem_corr     0.137   2.90   3.37       -0.73
+  CFER  sem_corr     0.223   2.79   3.20       -0.47
+  4FER  sem_corr     0.390   2.38   2.83       -0.59
+  5FER  sem_corr     0.398   2.29   2.81       -0.76
+  6FER  sem_corr     0.430   2.20   2.74       -0.76
+  LFER  corr         0.182   2.86   3.28       -0.90  <- recomendado
+  QFER  corr         0.176   2.87   3.29       -0.88
+  CFER  corr         0.229   2.76   3.18       -0.67
+  4FER  corr         0.348   2.53   2.93       -0.77
+  5FER  corr         0.322   2.57   2.99       -1.05
+  6FER  corr         0.387   2.40   2.84       -0.98
+
+grupo: ate 2 conformeros, sem outro sitio: 97 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.043   3.13   3.56       -0.49
+  QFER  sem_corr     0.137   2.91   3.38       -0.72
+  CFER  sem_corr     0.222   2.81   3.21       -0.47
+  4FER  sem_corr     0.390   2.40   2.84       -0.59
+  5FER  sem_corr     0.399   2.30   2.82       -0.75
+  6FER  sem_corr     0.430   2.21   2.75       -0.75
+  LFER  corr         0.182   2.88   3.29       -0.89  <- recomendado
+  QFER  corr         0.176   2.89   3.31       -0.87
+  CFER  corr         0.228   2.78   3.20       -0.67
+  4FER  corr         0.348   2.54   2.94       -0.77
+  5FER  corr         0.323   2.58   3.00       -1.04
+  6FER  corr         0.387   2.41   2.85       -0.98
+
+grupo: flexiveis: 109 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.074   3.30   3.77       -0.38
+  QFER  sem_corr     0.132   3.12   3.65       -0.65
+  CFER  sem_corr     0.254   2.94   3.38       -0.41
+  4FER  sem_corr     0.380   2.61   3.08       -0.57
+  5FER  sem_corr     0.311   2.65   3.25       -0.74
+  6FER  sem_corr     0.351   2.56   3.15       -0.73
+  LFER  corr         0.173   3.17   3.56       -0.81  <- recomendado
+  QFER  corr         0.169   3.18   3.57       -0.79
+  CFER  corr         0.244   3.06   3.40       -0.60
+  4FER  corr         0.336   2.83   3.19       -0.74
+  5FER  corr         0.242   2.95   3.41       -1.02
+  6FER  corr         0.330   2.78   3.20       -0.95
+
+grupo: flexiveis, sem outro sitio: 105 moléculas
+                        R2    MAD   RMSD  erro médio
+  LFER  sem_corr     0.063   3.32   3.79       -0.38
+  QFER  sem_corr     0.123   3.13   3.67       -0.65
+  CFER  sem_corr     0.241   2.97   3.41       -0.41
+  4FER  sem_corr     0.371   2.63   3.11       -0.56
+  5FER  sem_corr     0.310   2.63   3.26       -0.74
+  6FER  sem_corr     0.350   2.55   3.16       -0.73
+  LFER  corr         0.187   3.16   3.53       -0.78  <- recomendado
+  QFER  corr         0.183   3.17   3.54       -0.76
+  CFER  corr         0.253   3.05   3.39       -0.56
+  4FER  corr         0.345   2.83   3.17       -0.71
+  5FER  corr         0.257   2.92   3.38       -0.99
+  6FER  corr         0.342   2.75   3.18       -0.93
+
+Por classe, LFER com Gama corrigido, sem os casos de outro sítio
+                             n    MAD   RMSD  erro médio
+  C–H (cetonas etc.)         9   1.95   2.57       -1.63
+  aminas                    22   5.25   5.33       -5.25
+  anilinas                  34   4.26   4.38       -4.26
+  azinas/imidazóis          18   1.10   1.26       -1.03
+  fenóis                    35   3.06   3.29        3.02
+  tiofenóis                 12   2.79   2.92       -2.79
+  tióis                     12   4.24   4.36       -4.24
+  ác. benzoicos             27   2.33   2.40        2.33
+  ác. carboxílicos          22   1.41   1.64        0.85
+  álcoois                   11   2.53   2.62        2.02
+
+Por número de confôrmeros, LFER com Gama corrigido, sem os casos de outro sítio
+                             n    MAD   RMSD  erro médio
+  1                         44   2.96   3.41       -1.46
+  2                         53   2.82   3.19       -0.42
+  3 a 5                     61   3.06   3.36       -0.47
+  6 a 10                    25   2.91   3.38       -0.46
+  11 ou mais                19   3.79   4.21       -2.20
+  correlação de Spearman entre o número de confôrmeros e |erro|: 0.08
+
+Maiores erros (LFER com Gama corrigido)
+  TR224_068+           exp  11.23  previsto   4.47  erro  -6.76
+  TR224_040            exp   8.62  previsto   1.90  erro  -6.72
+  TR224_069+           exp  11.27  previsto   4.65  erro  -6.62
+  TR224_065+           exp  11.00  previsto   4.42  erro  -6.58
+  TR224_154+           exp   0.98  previsto  -5.46  erro  -6.44
+  TR224_067+           exp  11.22  previsto   4.80  erro  -6.42
+  TR224_153+           exp   0.28  previsto  -6.13  erro  -6.41
+  TR224_039            exp   7.95  previsto   1.81  erro  -6.14
+
+métricas em analises/saidas/2_previsao_TR224_metricas.csv
