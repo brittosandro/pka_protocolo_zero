@@ -374,33 +374,6 @@ Cada polinômio tem seus próprios coeficientes $`a_k`$. O recomendado é a LFER
 
 ### Refazer o ajuste das 82
 
-Este comando refaz as três etapas e mostra os coeficientes do $`E_{mod}`$ e das retas:
-
-```bash
-python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida emod_gama_pka.csv
-```
-
-- Na tela aparecem também, para cada ajuste, R², MAD e RMSD de treinamento e de validação cruzada (ver [Resultados](#resultados-nas-82-moléculas)).
-- Os valores por molécula vão para o CSV de saída. São os do ajuste com todas as moléculas, ou seja, de treinamento.
-- O pKa experimental vem de `dados/PKA74_exp.csv`. Para outro conjunto, use `--exp` com um CSV de colunas `acid,pka_exp`.
-- São necessárias pelo menos 10 moléculas com pKa experimental.
-
-**O ajuste é refeito a cada execução.** Por isso, este script descreve o conjunto usado. Para moléculas novas, use `prever_pka.py`.
-
-### Prever o pKa de moléculas novas
-
-Depois de calcular as moléculas novas com o `calc_energias.py`:
-
-```bash
-python3 prever_pka.py --dados PASTA_NOVA/fitting_data.csv --saida PASTA_NOVA/previsao.csv
-```
-
-Os coeficientes do $`E_{mod}`$ e os polinômios vêm só das 82 moléculas, e as moléculas novas nunca entram no ajuste. O pKa recomendado, o da equação 8, está na coluna `pKa_LFER_corr`. A coluna `extrapolacao` marca as moléculas fora do intervalo de Γ das 82.
-
-Se houver pKa experimental, acrescente `--exp ARQUIVO.csv`, com as colunas `acid,pka_exp`. O script calcula os erros e grava as métricas em `previsao_metricas.csv`.
-
-### Refazer o ajuste das 82
-
 ```bash
 python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida emod_gama_pka.csv
 ```
