@@ -245,7 +245,7 @@ Em todas as equações, Δ é o valor da base (A) menos o do ácido (HA), e X é
 A energia de Gibbs é calculada com GFN2-xTB, um método rápido, mas menos preciso que o DFT. Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)) propuseram corrigir a parte eletrônica com um termo que depende de ordens de ligação e de cargas atômicas. Este protocolo (protocolo_zero) usa uma adaptação desse termo ($E_{mod}$):
 
 ```math
-E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a{H}
+E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a(H)
 \qquad (1)
 ```
 
@@ -253,7 +253,7 @@ E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a{H}
 |---|---|---|
 | $`BO_{a}`$ | Ordem de Mayer da ligação H–X no ácido (coluna `Delta_wbo`) | r2SCAN-3c/SMD |
 | $`q_a(X)`$, $`q_b(X)`$ | Carga de X no ácido e na base | GFN2-xTB |
-| $`q_a{H}`$ | Carga, no ácido, do H que será removido | GFN2-xTB |
+| $`q_a(H)`$ | Carga, no ácido, do H que será removido | GFN2-xTB |
 | $`c_0`$ a $`c_4`$ | Coeficientes, em hartree | Ajuste às 82 moléculas (ou a outra base)|
 
 Os coeficientes são obtidos por mínimos quadrados, para que $`E_{mod}`$ reproduza a diferença entre as energias de dissociação dos dois métodos:
@@ -271,6 +271,30 @@ Aqui, $`\Delta E^{\mathrm{DFT}}`$ é calculada em r2SCAN-3c/SMD(água) e $`\Delt
 
 **Diferenças em relação ao termo original**
 
+A equação de $E_{mod}$ inicialmente proposta por Pracht e colaborados apresenta a seguinte forma:
+
+```math
+E_{mod} = \epsilon(X) + k_1(X)\, \Delta BO_{ab}(X) + k_2(X)\, q_a(X) + k_3(X)\, q_b(X) + k_4(X)\, q_a(H).
+\qquad (3)
+```
+
+Dessa forma todos os termos apresentam variações dependentes do sítio de desprotonação. Exemplos:
+
+ - Para o sítio de desprotonação sendo carbono: X = C, então:
+
+```math
+E_{mod}^{C} = \epsilon(C) + k_1(C)\, \Delta BO_{ab}(C) + k_2(C)\, q_a(C) + k_3(C)\, q_b(C) + k_4(C)\, q_a(H).
+\qquad (3)
+```
+ - Para o sítio de desprotonação sendo nitrogẽnio: X = N, então:
+
+```math
+E_{mod}^{N} = \epsilon(N) + k_1(N)\, \Delta BO_{ab}(N) + k_2(N)\, q_a(N) + k_3(N)\, q_b(N) + k_4(N)\, q_a(H).
+\qquad (3)
+
+Portanto as mudanças podem ser vistas como
+
+
 | | Pracht e Grimme | Este protocolo |
 |---|---|---|
 | Ordem de ligação | ΔBO: soma das ordens de Wiberg de X no ácido menos a da base | Ordem de Mayer só da ligação H–X, no ácido |
@@ -286,7 +310,7 @@ A energia de Gibbs de cada espécie vem do cálculo de frequências do xtb (`--o
 
 ```math
 G^{\mathrm{GFN2}}=E^{\mathrm{GFN2}}+G^{\mathrm{RRHO}}
-\qquad (3)
+\qquad (4)
 ```
 
 - $`E^{\mathrm{GFN2}}`$ é a energia total GFN2-xTB e já inclui a solvatação em água pelo modelo ALPB.
