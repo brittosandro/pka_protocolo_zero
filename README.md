@@ -284,13 +284,14 @@ Dessa forma todos os termos apresentam variações dependentes do sítio de desp
 
 ```math
 E_{mod}^{C} = \epsilon(C) + k_1(C)\, \Delta BO_{ab}(C) + k_2(C)\, q_a(C) + k_3(C)\, q_b(C) + k_4(C)\, q_a(H).
-\qquad (3)
+\qquad (4)
 ```
  - Para o sítio de desprotonação sendo nitrogẽnio: X = N, então:
 
 ```math
 E_{mod}^{N} = \epsilon(N) + k_1(N)\, \Delta BO_{ab}(N) + k_2(N)\, q_a(N) + k_3(N)\, q_b(N) + k_4(N)\, q_a(H).
-\qquad (3)
+\qquad (5)
+```
 
 Portanto as mudanças podem ser vistas como
 
