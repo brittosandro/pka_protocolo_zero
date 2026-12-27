@@ -434,14 +434,16 @@ O teste em moléculas de fora do conjunto está na [seção seguinte](#teste-ext
 
 O ajuste recomendado é o LFER com Γ corrigido, que tem o melhor R², MAD e RMSD na validação cruzada. Os polinômios de grau maior melhoram as métricas de treinamento, mas não as de validação cruzada, o que indica sobreajuste.
 
-## Teste externo e análises
+## Teste Externo e Análises
+
+Para avaliar a capacidade preditiva da metodologia, o protocolo_zero foi testado em uma base de dados externa, com moléculas que não participaram do ajuste.
 
 O protocolo foi aplicado a 207 moléculas da base TR224, com os parâmetros das 82 fixos. No ajuste recomendado, o MAD é 3,03, o RMSD, 3,43 e o R², 0,19.
 
 O [roteiro](analises/README.md) refaz esse teste e as análises que explicam o erro. Os principais resultados:
 
 - **O erro é sistemático.** O pKa sai alto demais nos O–H e baixo demais nos N–H, S–H e C–H.
-- **A fórmula do E_mod é o que mais pesa.** Com coeficientes por elemento e a fórmula de Pracht e Grimme, o MAD cai de 2,90 para 1,86 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.
+- **A fórmula do E_mod é o que mais pesa.** C. Com a fórmula de Pracht e Grimme e coeficientes por elemento, o MAD cai de 2,90 para 1,92 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Com mais 31 moléculas no ajuste do E_mod, chega a 1,86. Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.
 - **Confôrmeros mudam pouco o erro médio:** no máximo 0,08 no MAD, em 33 moléculas.
 
 A TR224 orientou as escolhas e, por isso, é um teste exploratório.
