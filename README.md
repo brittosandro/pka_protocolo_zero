@@ -230,15 +230,147 @@ Em `ACIDcalc/` e `BASEcalc/`, os arquivos principais são `xtbopt.xyz` (geometri
 
 Apesar do nome, `Delta_wbo` não é uma variação de ordens de Wiberg: contém a ordem de Mayer, chamada de BO nas equações abaixo.
 
-## Do resultado ao pKa
+## Dos resultados eletrônicos à energia livre e ao pKa previsto
+
+As energias do `fitting_data.csv` levam ao pKa em três etapas:
+
+1. **Correção eletrônica:** o termo $`E_{mod}`$ aproxima a energia do GFN2-xTB da energia do DFT.
+2. **Energia livre:** as energias de Gibbs da base e do ácido dão as variáveis Γ e Γ corrigido.
+3. **pKa previsto:** polinômios ajustados aos pKa experimentais convertem Γ em pKa.
+
+Em todas as equações, Δ é o valor da base (A) menos o do ácido (HA), e X é o átomo que perde o próton.
+
+### 1. Correção eletrônica: E_mod
+
+A energia de Gibbs é calculada com GFN2-xTB, um método rápido, mas menos preciso que o DFT. Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)) propuseram corrigir a parte eletrônica com um termo que depende de ordens de ligação e de cargas atômicas. Este protocolo usa uma adaptação desse termo:
+
+```math
+E_{mod}=c_0+c_1\,BO_{HX}+c_2\,q_X^{HA}+c_3\,q_X^{A}+c_4\,q_H^{HA}
+\qquad (1)
+```
+
+| Símbolo | Significado | Origem |
+|---|---|---|
+| $`BO_{HX}`$ | Ordem de Mayer da ligação H–X no ácido (coluna `Delta_wbo`) | r2SCAN-3c/SMD |
+| $`q_X^{HA}`$, $`q_X^{A}`$ | Carga de X no ácido e na base | GFN2-xTB |
+| $`q_H^{HA}`$ | Carga, no ácido, do H que será removido | GFN2-xTB |
+| $`c_0`$ a $`c_4`$ | Coeficientes, em hartree | Ajuste às 82 moléculas |
+
+Os coeficientes são obtidos por mínimos quadrados, para que $`E_{mod}`$ reproduza a diferença entre as energias de dissociação dos dois métodos:
+
+```math
+E_{mod}\approx\Delta E^{\mathrm{DFT}}-\Delta E^{\mathrm{GFN2}}
+\qquad (2)
+```
+
+Aqui, $`\Delta E^{\mathrm{DFT}}`$ é calculada em r2SCAN-3c/SMD(água) e $`\Delta E^{\mathrm{GFN2}}`$, em GFN2-xTB/ALPB(água). **O pKa experimental não entra neste ajuste.** Com as 82 moléculas:
+
+| $`c_0`$ | $`c_1`$ | $`c_2`$ | $`c_3`$ | $`c_4`$ |
+|---|---|---|---|---|
+| 0,247450 | 0,006775 | 0,016480 | 0,023903 | 0,077694 |
+
+**Diferenças em relação ao termo original**
+
+| | Pracht e Grimme | Este protocolo |
+|---|---|---|
+| Ordem de ligação | ΔBO: soma das ordens de Wiberg de X no ácido menos a da base | Ordem de Mayer só da ligação H–X, no ácido |
+| Coeficientes | Próprios de cada elemento X | Únicos para todos os elementos |
+| Carga do H | Média dos H ligados a X | Só a do H que será removido |
+| Solvente no DFT de referência | COSMO-RS | SMD |
+
+Essas escolhas simplificam a equação, mas afetam a precisão. Em 177 moléculas da TR224, com o $`E_{mod}`$ e a CFER ajustados às mesmas 82, o MAD é 2,90 com a equação 1. Com a ordem de ligação, a carga do H e os coeficientes por elemento da fórmula original, é 1,92. A comparação completa está no [roteiro das análises](analises/README.md#5-a-fórmula-do-e_mod-é-o-que-mais-pesa).
+
+### 2. Energia livre: Γ e Γ corrigido
+
+A energia de Gibbs de cada espécie vem do cálculo de frequências do xtb (`--ohess`), na geometria otimizada:
+
+```math
+G^{\mathrm{GFN2}}=E^{\mathrm{GFN2}}+G^{\mathrm{RRHO}}
+\qquad (3)
+```
+
+- $`E^{\mathrm{GFN2}}`$ é a energia total GFN2-xTB e já inclui a solvatação em água pelo modelo ALPB.
+- $`G^{\mathrm{RRHO}}`$ reúne a energia de ponto zero e as contribuições térmicas e entrópicas de translação, rotação e vibração, a 298,15 K.
+- Cada espécie é representada por uma única estrutura, sem média sobre confôrmeros.
+
+A variável Γ é a diferença de energia livre dividida por $`RT\ln 10`$, o que a deixa sem unidade, na mesma escala do pKa:
+
+```math
+\Gamma=\frac{\Delta G^{\mathrm{GFN2}}}{RT\ln 10},
+\qquad
+\Delta G^{\mathrm{GFN2}}=G^{\mathrm{GFN2}}(\mathrm{A})-G^{\mathrm{GFN2}}(\mathrm{HA})
+\qquad (4)
+```
+
+Somar $`E_{mod}`$ corrige a parte eletrônica e mantém a parte térmica do GFN2-xTB:
+
+```math
+\Gamma_{\mathrm{corr}}=\frac{\Delta G^{\mathrm{GFN2}}+E_{mod}}{RT\ln 10}
+\qquad (5)
+```
+
+Os scripts usam $`RT\ln 10`$ = 1,3633 kcal/mol. O DFT entra somente pelo $`E_{mod}`$: a energia de Gibbs é sempre a do GFN2-xTB.
+
+### 3. Do Γ ao pKa previsto
+
+Pela termodinâmica, o pKa depende também da energia livre do próton em água:
+
+```math
+\mathrm{p}K_a=\frac{\Delta G+G(\mathrm{H^+})}{RT\ln 10}
+\qquad (6)
+```
+
+$`G(\mathrm{H^+})`$ é a mesma para todos os ácidos e não está em Γ. Se os cálculos fossem exatos, o pKa seria uma reta em Γ, com inclinação 1 e termo independente $`G(\mathrm{H^+})/RT\ln 10`$. Como há erros sistemáticos no método e no modelo de solvente, a inclinação e o termo independente são ajustados aos **pKa experimentais** das 82 moléculas. Essa é uma relação de energia livre (FER, *free-energy relationship*).
+
+São testados polinômios de grau $`n`$ = 1 a 6, com Γ e com $`\Gamma_{\mathrm{corr}}`$:
+
+```math
+\mathrm{p}K_a^{\mathrm{prev}}=\sum_{k=0}^{n}a_k\,\Gamma^{k}
+\qquad (7)
+```
+
+| Nome | Grau | Polinômio |
+|---|---|---|
+| LFER | 1 | $`a_0+a_1\Gamma`$ |
+| QFER | 2 | $`a_0+a_1\Gamma+a_2\Gamma^2`$ |
+| CFER | 3 | $`a_0+a_1\Gamma+a_2\Gamma^2+a_3\Gamma^3`$ |
+| 4FER | 4 | $`a_0+a_1\Gamma+a_2\Gamma^2+a_3\Gamma^3+a_4\Gamma^4`$ |
+| 5FER | 5 | $`a_0+a_1\Gamma+a_2\Gamma^2+a_3\Gamma^3+a_4\Gamma^4+a_5\Gamma^5`$ |
+| 6FER | 6 | $`a_0+a_1\Gamma+a_2\Gamma^2+a_3\Gamma^3+a_4\Gamma^4+a_5\Gamma^5+a_6\Gamma^6`$ |
+
+Cada polinômio tem seus próprios coeficientes $`a_k`$. O recomendado é a LFER com $`\Gamma_{\mathrm{corr}}`$, que tem o menor erro na validação cruzada (ver [Resultados](#resultados-nas-82-moléculas)):
+
+```math
+\mathrm{p}K_a^{\mathrm{prev}}=0{,}76796\,\Gamma_{\mathrm{corr}}-151{,}9180
+\qquad (8)
+```
+
+**Exemplo:** para a acetamida, $`\Gamma_{\mathrm{corr}}`$ = 216,47. A equação 8 dá pKa = 14,3, e o valor experimental é 15,0.
+
+### Refazer o ajuste das 82
+
+Este comando refaz as três etapas e mostra os coeficientes do $`E_{mod}`$ e das retas:
+
+```bash
+python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida emod_gama_pka.csv
+```
+
+- Na tela aparecem também, para cada ajuste, R², MAD e RMSD de treinamento e de validação cruzada (ver [Resultados](#resultados-nas-82-moléculas)).
+- Os valores por molécula vão para o CSV de saída. São os do ajuste com todas as moléculas, ou seja, de treinamento.
+- O pKa experimental vem de `dados/PKA74_exp.csv`. Para outro conjunto, use `--exp` com um CSV de colunas `acid,pka_exp`.
+- São necessárias pelo menos 10 moléculas com pKa experimental.
+
+**O ajuste é refeito a cada execução.** Por isso, este script descreve o conjunto usado. Para moléculas novas, use `prever_pka.py`.
 
 ### Prever o pKa de moléculas novas
+
+Depois de calcular as moléculas novas com o `calc_energias.py`:
 
 ```bash
 python3 prever_pka.py --dados PASTA_NOVA/fitting_data.csv --saida PASTA_NOVA/previsao.csv
 ```
 
-Os coeficientes do E_mod e os polinômios vêm só das 82 moléculas, e as moléculas novas nunca entram no ajuste. O pKa recomendado está na coluna `pKa_LFER_corr`, e a coluna `extrapolacao` marca as moléculas fora do intervalo de Γ das 82.
+Os coeficientes do $`E_{mod}`$ e os polinômios vêm só das 82 moléculas, e as moléculas novas nunca entram no ajuste. O pKa recomendado, o da equação 8, está na coluna `pKa_LFER_corr`. A coluna `extrapolacao` marca as moléculas fora do intervalo de Γ das 82.
 
 Se houver pKa experimental, acrescente `--exp ARQUIVO.csv`, com as colunas `acid,pka_exp`. O script calcula os erros e grava as métricas em `previsao_metricas.csv`.
 
