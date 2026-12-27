@@ -22,10 +22,10 @@ Cada espécie é representada por **uma única estrutura**, sem busca conformaci
 
 | Passo | O que fazer | Resultado |
 |---|---|---|
-| 1 | Colocar um `.xyz` por ácido em uma pasta | Pasta de entrada |
+| 1 | Adicionar geometrias `.xyz` por ácido em uma pasta | Pasta de entrada |
 | 2 | Rodar `calc_energias.py` | Cálculos, `relatorio.csv` e `fitting_data.csv` |
 | 3 | Conferir `relatorio.csv` | Quais moléculas são utilizáveis |
-| 4 | Rodar `prever_pka.py` | pKa previsto de cada molécula, com os parâmetros das 82 |
+| 4 | Rodar `prever_pka.py` | pKa previsto de cada molécula, com os parâmetros da base da dados usada nesse caso 82 |
 
 O `calc_energias.py` tanto faz os cálculos quanto extrai os dados: o passo 2 já grava as tabelas ao final.
 
