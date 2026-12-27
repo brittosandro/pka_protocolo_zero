@@ -443,10 +443,43 @@ O protocolo foi aplicado a 207 moléculas da base TR224, com os parâmetros das 
 O [roteiro](analises/README.md) refaz esse teste e as análises que explicam o erro. Os principais resultados:
 
 - **O erro é sistemático.** O pKa sai alto demais nos O–H e baixo demais nos N–H, S–H e C–H.
-- **A fórmula do E_mod é o que mais pesa.** C. Com a fórmula de Pracht e Grimme e coeficientes por elemento, o MAD cai de 2,90 para 1,92 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Com mais 31 moléculas no ajuste do E_mod, chega a 1,86. Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.
+- **A fórmula do E_mod é o que mais pesa.** Com a fórmula de Pracht e Grimme e coeficientes por elemento, o MAD cai de 2,90 para 1,92 em 177 ácidos O–H, N–H e C–H da TR224 (CFER). Com mais 31 moléculas no ajuste do E_mod, chega a 1,86. Esses modelos estão nas análises, mas ainda não no `prever_pka.py`.
 - **Confôrmeros mudam pouco o erro médio:** no máximo 0,08 no MAD, em 33 moléculas.
 
 A TR224 orientou as escolhas e, por isso, é um teste exploratório.
+
+### Exemplo completo
+
+Suponha que as geometrias `.xyz` dos ácidos estejam em `/home/eu/minhas_moleculas` e que este repositório tenha sido clonado em `/home/eu/pka_protocolo_zero`.
+
+**1. Calcule as energias**
+
+```bash
+cd /home/eu/pka_protocolo_zero
+export ORCA=/caminho/para/orca
+python3 calc_energias.py --xyz /home/eu/minhas_moleculas --saida /home/eu/minhas_moleculas/CALCS
+```
+
+Esta etapa calcula as propriedades de cada ácido e de sua base e cria `fitting_data.csv` e `relatorio.csv` na pasta `CALCS`. Confira o `relatorio.csv` antes de continuar.
+
+**2. Preveja o pKa**
+
+```bash
+mkdir -p /home/eu/minhas_moleculas/ANALISES
+python3 prever_pka.py --dados /home/eu/minhas_moleculas/CALCS/fitting_data.csv --saida /home/eu/minhas_moleculas/ANALISES/previsao.csv
+```
+
+O pKa recomendado está na coluna `pKa_LFER_corr` do arquivo `previsao.csv`. As moléculas não podem ter o mesmo nome de nenhuma das 82.
+
+**3. Opcional: faça um ajuste com as suas moléculas**
+
+São necessárias pelo menos 10 moléculas com pKa experimental, em um CSV com as colunas `acid,pka_exp`:
+
+```bash
+python3 ajustar_emod_gama_pka.py --dados /home/eu/minhas_moleculas/CALCS/fitting_data.csv --exp /home/eu/minhas_moleculas/pka_exp.csv --saida /home/eu/minhas_moleculas/ANALISES/emod_gama_pka.csv
+```
+
+Este ajuste não altera a previsão da etapa 2.
 
 ## Limitações
 
