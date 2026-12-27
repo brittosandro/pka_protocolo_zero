@@ -235,26 +235,26 @@ Apesar do nome, `Delta_wbo` não é uma variação de ordens de Wiberg: contém 
 As energias do `fitting_data.csv` levam ao pKa em três etapas:
 
 1. **Correção eletrônica:** o termo $`E_{mod}`$ aproxima a energia do GFN2-xTB da energia do DFT.
-2. **Energia livre:** as energias de Gibbs da base e do ácido dão as variáveis Γ e Γ corrigido.
+2. **Energia livre:** as energias de Gibbs da base e do ácido produzem as variáveis Γ e Γ corrigido.
 3. **pKa previsto:** polinômios ajustados aos pKa experimentais convertem Γ em pKa.
 
 Em todas as equações, Δ é o valor da base (A) menos o do ácido (HA), e X é o átomo que perde o próton.
 
 ### 1. Correção eletrônica: E_mod
 
-A energia de Gibbs é calculada com GFN2-xTB, um método rápido, mas menos preciso que o DFT. Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)) propuseram corrigir a parte eletrônica com um termo que depende de ordens de ligação e de cargas atômicas. Este protocolo usa uma adaptação desse termo:
+A energia de Gibbs é calculada com GFN2-xTB, um método rápido, mas menos preciso que o DFT. Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)) propuseram corrigir a parte eletrônica com um termo que depende de ordens de ligação e de cargas atômicas. Este protocolo (protocolo_zero) usa uma adaptação desse termo ($E_{mod}$):
 
 ```math
-E_{mod}=c_0+c_1\,BO_{HX}+c_2\,q_X^{HA}+c_3\,q_X^{A}+c_4\,q_H^{HA}
+E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a{H}
 \qquad (1)
 ```
 
 | Símbolo | Significado | Origem |
 |---|---|---|
-| $`BO_{HX}`$ | Ordem de Mayer da ligação H–X no ácido (coluna `Delta_wbo`) | r2SCAN-3c/SMD |
-| $`q_X^{HA}`$, $`q_X^{A}`$ | Carga de X no ácido e na base | GFN2-xTB |
-| $`q_H^{HA}`$ | Carga, no ácido, do H que será removido | GFN2-xTB |
-| $`c_0`$ a $`c_4`$ | Coeficientes, em hartree | Ajuste às 82 moléculas |
+| $`BO_{a}`$ | Ordem de Mayer da ligação H–X no ácido (coluna `Delta_wbo`) | r2SCAN-3c/SMD |
+| $`q_a(X)`$, $`q_b(X)`$ | Carga de X no ácido e na base | GFN2-xTB |
+| $`q_a{H}`$ | Carga, no ácido, do H que será removido | GFN2-xTB |
+| $`c_0`$ a $`c_4`$ | Coeficientes, em hartree | Ajuste às 82 moléculas (ou a outra base)|
 
 Os coeficientes são obtidos por mínimos quadrados, para que $`E_{mod}`$ reproduza a diferença entre as energias de dissociação dos dois métodos:
 
