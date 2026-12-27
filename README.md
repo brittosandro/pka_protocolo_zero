@@ -311,7 +311,7 @@ A energia de Gibbs de cada espécie vem do cálculo de frequências do xtb (`--o
 
 ```math
 G^{\mathrm{GFN2}}=E^{\mathrm{GFN2}}+G^{\mathrm{RRHO}}
-\qquad (4)
+\qquad (6)
 ```
 
 - $`E^{\mathrm{GFN2}}`$ é a energia total GFN2-xTB e já inclui a solvatação em água pelo modelo ALPB.
@@ -324,14 +324,14 @@ A variável Γ é a diferença de energia livre dividida por $`RT\ln 10`$, o que
 \Gamma=\frac{\Delta G^{\mathrm{GFN2}}}{RT\ln 10},
 \qquad
 \Delta G^{\mathrm{GFN2}}=G^{\mathrm{GFN2}}(\mathrm{A})-G^{\mathrm{GFN2}}(\mathrm{HA})
-\qquad (4)
+\qquad (7)
 ```
 
 Somar $`E_{mod}`$ corrige a parte eletrônica e mantém a parte térmica do GFN2-xTB:
 
 ```math
 \Gamma_{\mathrm{corr}}=\frac{\Delta G^{\mathrm{GFN2}}+E_{mod}}{RT\ln 10}
-\qquad (5)
+\qquad (8)
 ```
 
 Os scripts usam $`RT\ln 10`$ = 1,3633 kcal/mol. O DFT entra somente pelo $`E_{mod}`$: a energia de Gibbs é sempre a do GFN2-xTB.
@@ -351,7 +351,7 @@ São testados polinômios de grau $`n`$ = 1 a 6, com Γ e com $`\Gamma_{\mathrm{
 
 ```math
 \mathrm{p}K_a^{\mathrm{prev}}=\sum_{k=0}^{n}a_k\,\Gamma^{k}
-\qquad (7)
+\qquad (9)
 ```
 
 | Nome | Grau | Polinômio |
