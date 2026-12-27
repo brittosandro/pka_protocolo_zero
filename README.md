@@ -381,7 +381,7 @@ python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida 
 ```
 
 - Na tela aparecem também, para cada ajuste, R², MAD e RMSD de treinamento e de validação cruzada (ver [Resultados](#resultados-nas-82-moléculas)).
-- Os valores por molécula vão para o CSV de saída. São os do ajuste com todas as moléculas, ou seja, de treinamento.
+- Os valores por molécula são armazenados no CSV de saída. São dados do ajuste com todas as moléculas, ou seja, são os resultados do treinamento.
 - O pKa experimental vem de `dados/PKA74_exp.csv`. Para outro conjunto, use `--exp` com um CSV de colunas `acid,pka_exp`.
 - São necessárias pelo menos 10 moléculas com pKa experimental.
 
@@ -389,7 +389,7 @@ python3 ajustar_emod_gama_pka.py --dados resultados_82/fitting_data.csv --saida 
 
 ### Prever o pKa de moléculas novas
 
-Depois de calcular as moléculas novas com o `calc_energias.py`:
+Depois de executar os cálculos com `calc_energias.py`, pode-se prever resultados para moléculas novas com:
 
 ```bash
 python3 prever_pka.py --dados PASTA_NOVA/fitting_data.csv --saida PASTA_NOVA/previsao.csv
@@ -401,7 +401,7 @@ Se houver pKa experimental, acrescente `--exp ARQUIVO.csv`, com as colunas `acid
 
 ## Resultados nas 82 moléculas
 
-Na rodada de referência, de 24 de dezembro de 2026, 81 moléculas terminaram como `OK` e uma como `AVISO` (`phboron`). Nenhum modo imaginário restou. O cálculo levou cerca de 15 minutos em um computador com 31 GB de memória.
+Na rodada de referência, de 24 de dezembro de 2026, 81 moléculas terminaram como `OK` e uma como `AVISO` (`phboron`). Nenhum modo imaginário restou. O cálculo levou cerca de 15 minutos em um computador com 31 GB de memória, um processador AMD Ryzen 7 2700 Eight-Core.
 
 As métricas dos ajustes são de dois tipos:
 
