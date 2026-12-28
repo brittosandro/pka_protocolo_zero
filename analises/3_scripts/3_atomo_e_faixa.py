@@ -11,7 +11,9 @@ uma constante somada ao pKa para N e outra para C.
 A TR224 entra sem as moléculas em que o próton saiu de outro átomo. O uso dela é EXPLORATÓRIO: as
 hipóteses nasceram dos seus erros. A PKA74 não tem ácido S-H, que recebe a equação dos O-H.
 
-Grava 3_erro_por_atomo.csv, 3_valores_p.csv, 3_faixa_e_termo.csv e 3_reducao_do_MAD.csv.
+Grava 3_erro_por_molecula.csv (sítio, pKa experimental, previsto e erro de cada molécula, para refazer as
+médias), 3_erro_por_atomo.csv, 3_parametros.csv (as retas), 3_valores_p.csv, 3_faixa_e_termo.csv e
+3_reducao_do_MAD.csv.
 """
 import sys
 
@@ -31,12 +33,19 @@ def gama(d, m, treino):
     return ((m["dG"] + m["nossa"] @ c) * KCAL / RTLN10 - 210) / 10      # centrado: só estabilidade numérica
 
 
+def matriz(d, m, treino, termos):
+    extra = [m["carga"] if k == "q" else m["X"] == k for k in termos]
+    return np.column_stack([np.ones(len(m["dG"])), gama(d, m, treino), *extra]).astype(float)
+
+
+def ajustar(d, treino, termos=()):
+    """Termo independente, inclinação e termos extras da reta ajustada às moléculas 'treino' de d."""
+    return np.linalg.lstsq(matriz(d, d, treino, termos)[treino], d["y"][treino], rcond=None)[0]
+
+
 def prever(d, m, treino, termos=()):
     """pKa de m com E_mod e reta ajustados às moléculas 'treino' de d."""
-    def matriz(q):
-        extra = [q["carga"] if k == "q" else q["X"] == k for k in termos]
-        return np.column_stack([np.ones(len(q["dG"])), gama(d, q, treino), *extra]).astype(float)
-    return matriz(m) @ np.linalg.lstsq(matriz(d)[treino], d["y"][treino], rcond=None)[0]
+    return matriz(d, m, treino, termos) @ ajustar(d, treino, termos)
 
 
 def leave_one_out(d, treino, termos=()):
@@ -69,15 +78,37 @@ def main():
     faixa = np.where((y >= FAIXA[0]) & (y <= FAIXA[1]))[0]
     na_faixa = np.isin(todas, faixa)
     e82, e020 = leave_one_out(d, todas), leave_one_out(d, faixa)
+    e82_termo = leave_one_out(d, todas, TERMOS["átomo"])
     externo = prever(d, tr, todas) - tr["y"]
+    externo_termo = prever(d, tr, todas, TERMOS["átomo"]) - tr["y"]
     print(f"TR224: {len(tr['y'])} moléculas; PKA74 com pKa de {FAIXA[0]} a {FAIXA[1]}: {len(faixa)}")
 
+    C.gravar([{"conjunto": nome, "molecula": mol, "atomo": x, "pKa_exp": exp, "pKa_previsto": exp + e, "erro": e,
+               "pKa_previsto_termo_atomo": exp + et, "erro_termo_atomo": et}
+              for nome, m, erro, erro_termo in (("82_LOO", d, e82, e82_termo), ("TR224", tr, externo, externo_termo))
+              for mol, x, exp, e, et in zip(m["mol"], m["X"], m["y"], erro, erro_termo)],
+             op.saidas / "3_erro_por_molecula.csv")
+
     media = lambda e: e.mean() if len(e) else np.nan
-    t = C.gravar([{"atomo": a, "n_82": (X == a).sum(), "erro_82_LOO": media(e82[X == a]),
-                   "n_0_20": ((X == a) & na_faixa).sum(), "erro_0_20_LOO": media(e82[(X == a) & na_faixa]),
-                   "n_TR224": (tr["X"] == a).sum(), "erro_TR224": media(externo[tr["X"] == a])} for a in "ONCS"],
-                 op.saidas / "3_erro_por_atomo.csv")
-    C.mostrar("Erro médio da LFER das 82, por átomo que perde o próton", t)
+    linhas = []
+    for a in "ONCS":
+        k, kt = X == a, tr["X"] == a
+        linhas.append({"atomo": a, "n_82": k.sum(), "erro_82_LOO": media(e82[k]), "MAD_82_LOO": media(abs(e82[k])),
+                       "n_0_20": (k & na_faixa).sum(), "erro_0_20_LOO": media(e82[k & na_faixa]),
+                       "n_TR224": kt.sum(), "erro_TR224": media(externo[kt]), "MAD_TR224": media(abs(externo[kt])),
+                       "previsto_alto_TR224_%": 100 * media(externo[kt] > 0),
+                       "erro_TR224_termo_atomo": media(externo_termo[kt])})
+    C.mostrar("Erro médio e MAD da LFER das 82, por átomo que perde o próton",
+              C.gravar(linhas, op.saidas / "3_erro_por_atomo.csv"))
+
+    linhas = []
+    for nome, k in (("82", todas), ("0 a 20", faixa)):
+        for termo in ("sem termo", "átomo"):
+            b = ajustar(d, k, TERMOS[termo])        # gama() centra e divide por 10; aqui volta à escala original
+            linhas.append({"treinamento": nome, "termo": termo, "inclinacao": b[1] / 10,
+                           "independente": b[0] - 21 * b[1], **dict(zip(("constante_N", "constante_C"), b[2:]))})
+    C.mostrar("Retas: pKa = independente + inclinacao*Gama_corr + constante do átomo (O e S: zero)",
+              C.gravar(linhas, op.saidas / "3_parametros.csv"))
 
     linhas = []
     for nome, k in (("82", todas), ("0 a 20", faixa)):

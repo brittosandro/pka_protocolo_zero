@@ -82,7 +82,7 @@ python3 analises/conferir.py
 |---|---|---|
 | 1 | `82/`; e `dados/PKA74_exp.csv`, na raiz | `1_emod_gama_pka.csv` |
 | 2 | os mesmos, mais `TR224/`, que inclui o `pKa_exp.csv` | `2_previsao_TR224.csv` e `2_previsao_TR224_metricas.csv` |
-| 3 | os mesmos do passo 2 | `3_erro_por_atomo.csv`, `3_valores_p.csv`, `3_faixa_e_termo.csv`, `3_reducao_do_MAD.csv` |
+| 3 | os mesmos do passo 2 | `3_erro_por_molecula.csv`, `3_erro_por_atomo.csv`, `3_parametros.csv`, `3_valores_p.csv`, `3_faixa_e_termo.csv`, `3_reducao_do_MAD.csv` |
 | 4 | os mesmos do passo 2 | `4_modelo_publicado.csv`, `4_dft_direto.csv` |
 | 5 e 6 | os mesmos, mais `ecorr_31/` e `resto_43/` | `5_comparacao.csv`, `5_coeficientes.csv`, `5_erros_por_molecula.csv`, `5_classes.csv`, `5_reducao_do_MAD.csv`; `6_robustez.csv` |
 | 7 | os mesmos, mais `TR224_conf/` | `7_conformeros.csv`, `7_previsoes.csv` |
@@ -143,7 +143,75 @@ As métricas quase não mudam sem elas.
 
 ### 3. O erro depende do átomo e da faixa de pKa
 
-A LFER das 82 erra para cima nos O–H (+2,21 em média na TR224) e para baixo nos N–H (−3,77), S–H (−3,51) e C–H (−1,63). Nas 82, em LOO, os sinais são os mesmos para O, N e C.
+**O resultado depende do sítio de desprotonação.** O erro do protocolo não é aleatório: ele muda de sinal e de tamanho conforme o elemento do átomo X, que perde o próton. Por isso, o MAD de uma base inteira não basta para dizer quanto confiar em uma previsão. É preciso saber também de qual átomo o próton sai.
+
+#### Erro por átomo
+
+Erro médio da LFER ajustada às 82, com Γ corrigido:
+
+| Sítio | Moléculas nas 82 | Erro médio nas 82 (LOO) | Moléculas na TR224 | Erro médio na TR224 | MAD na TR224 |
+|---|---|---|---|---|---|
+| O–H | 43 | +1,05 | 95 | +2,21 | 2,41 |
+| N–H | 22 | −1,81 | 74 | −3,77 | 3,79 |
+| C–H | 17 | −0,41 | 9 | −1,63 | 1,95 |
+| S–H | 0 | – | 24 | −3,51 | 3,51 |
+
+- **Erro positivo (O–H):** o pKa previsto é alto demais, e o ácido parece mais fraco do que é. Isso acontece em 91% dos O–H da TR224.
+- **Erro negativo (N–H, S–H e C–H):** o pKa previsto é baixo demais, e o ácido parece mais forte do que é. Isso acontece em 97% dos N–H e em todos os S–H da TR224.
+- **O padrão já aparece nas 82.** Em LOO, os sinais são os mesmos para O, N e C. Portanto, não é uma particularidade da TR224.
+- **Os S–H são uma extrapolação.** Não há nenhum nas 82, e nem o E_mod nem a reta foram ajustados para eles.
+- **Os C–H exigem cautela.** São só 9 na TR224. Nas 82, o erro médio é pequeno porque erros grandes se compensam: o MAD deles em LOO é 5,27.
+
+O erro médio da TR224 inteira é só −0,83, porque os erros positivos dos O–H compensam em parte os negativos dos outros sítios.
+
+#### Como esses valores são calculados
+
+Para cada molécula, o erro é a diferença entre o pKa previsto e o experimental. O erro médio de um sítio é a média dos erros das $`n`$ moléculas que perdem o próton por ele, e o MAD é a média dos valores absolutos:
+
+```math
+\mathrm{erro}_i=\mathrm{p}K_{a,i}^{\mathrm{prev}}-\mathrm{p}K_{a,i}^{\mathrm{exp}},
+\qquad
+\mathrm{erro\ m\acute{e}dio}=\frac{1}{n}\sum_{i=1}^{n}\mathrm{erro}_i,
+\qquad
+\mathrm{MAD}=\frac{1}{n}\sum_{i=1}^{n}\left|\mathrm{erro}_i\right|
+```
+
+- **Nas 82 (LOO):** cada molécula é prevista com o E_mod e a reta ajustados só às outras 81.
+- **Na TR224:** as 202 moléculas do passo 2 são previstas com o E_mod e a reta ajustados às 82.
+
+O pKa e o erro de cada molécula estão em `analises/4_saidas/3_erro_por_molecula.csv`. Para refazer as médias a partir desse arquivo:
+
+```bash
+python3 -c "
+import pandas as pd
+t = pd.read_csv('analises/4_saidas/3_erro_por_molecula.csv')
+t['erro'] = t.pKa_previsto - t.pKa_exp
+print(t.groupby(['conjunto', 'atomo']).erro.agg(n='count', erro_medio='mean', MAD=lambda e: e.abs().mean()).round(2))
+"
+```
+
+**Exemplo:** os nove C–H da TR224.
+
+| Molécula | pKa exp. | pKa previsto | Erro |
+|---|---|---|---|
+| `TR224_215` | 9,90 | 9,45 | −0,45 |
+| `TR224_216` | 10,40 | 8,57 | −1,83 |
+| `TR224_217` | 10,50 | 5,16 | −5,34 |
+| `TR224_218` | 11,50 | 7,29 | −4,21 |
+| `TR224_219` | 13,10 | 10,41 | −2,69 |
+| `TR224_220` | 14,80 | 13,99 | −0,81 |
+| `TR224_221` | 16,70 | 15,92 | −0,78 |
+| `TR224_222` | 18,30 | 19,14 | +0,84 |
+| `TR224_223` | 19,20 | 19,81 | +0,61 |
+
+A soma dos erros é −14,65, e −14,65/9 = −1,63, o erro médio. A soma dos valores absolutos é 17,56, e 17,56/9 = 1,95, o MAD.
+
+#### Como o efeito foi testado
+
+Duas mudanças foram feitas na LFER, separadas e juntas:
+
+- **Termo por átomo:** uma constante somada ao pKa quando X é N e outra quando X é C, com o O como referência. No ajuste às 82, elas valem +2,79 para N e +1,78 para C. Assim, com o mesmo Γ corrigido, o pKa de um N–H é, em média, 2,79 unidades maior que o de um O–H. Os S–H recebem a equação dos O–H, porque não há dados para ajustar uma constante própria.
+- **Faixa de treinamento:** o E_mod e a reta são ajustados só às 56 moléculas com pKa de 0 a 20, em vez das 82, que vão de −24 a 50.
 
 | Treinamento | Termo por átomo | MAD em LOO, 56 moléculas de pKa 0 a 20 | MAD na TR224 (202) |
 |---|---|---|---|
@@ -152,7 +220,22 @@ A LFER das 82 erra para cima nos O–H (+2,21 em média na TR224) e para baixo n
 | pKa de 0 a 20 | não | 1,95 | 2,01 |
 | pKa de 0 a 20 | sim | 1,57 | 1,52 |
 
-Os modelos treinados na faixa de 0 a 20 só valem dentro dela.
+- **O átomo importa.** Com o termo por átomo, o MAD na TR224 cai de 3,02 para 2,19, sem mudar as moléculas de treinamento. O termo é significativo nas 82 (p = 0,023) e na faixa de 0 a 20 (p = 0,0002).
+- **A faixa também importa.** Treinar só de 0 a 20 reduz o MAD de 3,02 para 2,01. Os pKa muito altos ou muito baixos das 82 mudam a inclinação da reta, que passa de 0,77 para 0,54 sem eles.
+- **Os dois efeitos se somam em parte.** Juntos, levam o MAD a 1,52, metade do inicial.
+- **A carga do ácido explica menos que o átomo.** Um termo para a carga, no lugar do termo por átomo, reduz o MAD na TR224 só para 2,74 no treinamento com as 82. Quando o átomo já está no modelo, acrescentar a carga não traz ganho significativo.
+- **O termo por átomo não resolve os S–H.** No treinamento com as 82, o erro médio deles vai de −3,51 para −4,56, porque são tratados como O–H.
+
+#### O que isso indica
+
+Os dados mostram que uma única equação não serve igualmente bem para todos os sítios. Uma causa provável é o E_mod usar os mesmos coeficientes para todos os elementos: no passo 5, coeficientes próprios de cada elemento reduzem o erro. O modelo de solvente também pode contribuir, porque os íons formados em cada sítio são solvatados de formas diferentes, mas isso não foi testado aqui.
+
+Dois cuidados:
+
+- Os modelos treinados na faixa de 0 a 20 só valem dentro dela.
+- Estas comparações são exploratórias, porque a ideia de testar o átomo e a faixa surgiu dos erros na TR224. O `prever_pka.py` continua usando a LFER das 82, sem o termo por átomo.
+
+As tabelas deste passo estão em `analises/4_saidas/`: `3_erro_por_molecula.csv`, `3_erro_por_atomo.csv`, `3_parametros.csv` (retas e constantes por átomo), `3_faixa_e_termo.csv`, `3_reducao_do_MAD.csv` e `3_valores_p.csv`.
 
 ### 4. Os cálculos reproduzem o artigo
 
