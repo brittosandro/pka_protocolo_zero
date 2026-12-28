@@ -93,8 +93,6 @@ MAD e RMSD em unidades de pKa. Erro = previsto − experimental. LFER é a reta 
 
 ### 1. Ajuste nas 82
 
-### 1. Ajuste nas 82
-
 Este passo usa o E_mod deste protocolo, adaptado do termo de correção de Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)):
 
 ```math
@@ -115,6 +113,15 @@ As tabelas completas estão nos [resultados das 82 moléculas](../README.md#resu
 
 ### 2. Teste externo na TR224
 
+Este passo mede o erro do protocolo em moléculas que não participaram do ajuste. Os coeficientes do E_mod e dos polinômios são os obtidos com as 82 moléculas no passo 1 e ficam fixos. Com eles, o `prever_pka.py` calcula o pKa de 207 moléculas da base TR224, e o valor previsto é comparado com o experimental. Das 224 moléculas da base, ficaram fora 13 que já estão nas 82 e 4 repetidas ou com pKa e geometria de prótons diferentes.
+
+O script calcula os seis polinômios, de grau 1 a 6, mas a tabela abaixo mostra só dois, ambos com Γ corrigido:
+
+- **LFER (grau 1):** é o ajuste recomendado, porque tem o menor erro na validação cruzada das 82 (MAD de 3,22).
+- **CFER (grau 3):** é a forma usada no modelo publicado por Pracht e Grimme e permite a comparação com ele nos passos 4 a 7.
+
+Os polinômios de grau 4 a 6 têm erro um pouco menor na TR224 (MAD de 2,60 a 2,77), mas maior na validação cruzada das 82 (3,26 a 3,49). A escolha foi feita pela validação cruzada, porque escolher pelo resultado na TR224 faria dela parte do ajuste, e não um teste. Os valores dos seis estão em `analises/4_saidas/2_previsao_TR224_metricas.csv`.
+
 | Ajuste | n | MAD | RMSD | R² | Erro médio |
 |---|---|---|---|---|---|
 | LFER | 207 | 3,03 | 3,43 | 0,19 | −0,85 |
@@ -122,7 +129,17 @@ As tabelas completas estão nos [resultados das 82 moléculas](../README.md#resu
 | CFER | 207 | 2,92 | 3,30 | 0,25 | −0,63 |
 | CFER | 202 | 2,92 | 3,30 | 0,25 | −0,61 |
 
-As 202 são as 207 sem as cinco em que o cálculo retirou o próton de outro átomo.
+As 202 são as 207 sem as cinco moléculas em que o cálculo retirou o próton de um átomo diferente do esperado. Nelas, o pKa experimental não corresponde à base calculada:
+
+| Molécula | Nome | Próton esperado | Próton retirado no cálculo | pKa exp. | pKa previsto (LFER) |
+|---|---|---|---|---|---|
+| `TR224_019+` | 4-(hidroximetil)imidazólio | N–H vizinho ao carbono substituído | O outro N–H do anel | 6,45 | 5,79 |
+| `TR224_021+` | *N*-acetil-histidina protonada | N–H do imidazólio | O–H do ácido carboxílico | 7,05 | 3,91 |
+| `TR224_028` | 1,3-butanodiol | O–H do álcool secundário | O–H do álcool primário | 14,90 | 18,74 |
+| `TR224_040` | 2,3-dimercapto-1-propanol | S–H primário | S–H secundário | 8,62 | 1,90 |
+| `TR224_103` | 5-mercaptouracila | S–H | N–H da posição 1 | 5,30 | 4,03 |
+
+As métricas quase não mudam sem elas.
 
 ### 3. O erro depende do átomo e da faixa de pKa
 
