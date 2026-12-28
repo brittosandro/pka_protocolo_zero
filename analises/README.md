@@ -1,47 +1,11 @@
 # Roteiro: como reproduzir as análises
 
-O protocolo zero prevê o pKa em água a partir de uma única estrutura do ácido e de sua base. Ele calcula a energia livre com GFN2-xTB, corrige a parte eletrônica com o termo E_mod e converte o resultado em pKa. As equações estão no [README principal](../README.md#dos-resultados-eletrônicos-à-energia-livre-e-ao-pka-previsto).
+Este roteiro refaz, em ordem, todas as análises do protocolo zero: o ajuste nas 82 moléculas na base de dados PKA74 proposta por Pracht, 
+o teste externo na base de TR224, a origem do erro, a comparação das fórmulas do E_mod  e o efeito dos confôrmeros.
 
-Este roteiro refaz, em ordem, as análises que avaliam o protocolo. Elas usam duas bases de dados:
+Os arquivos das análises estão todos nesta pasta, na ordem de execução:
 
-- **PKA74**, com 82 ácidos, usada por Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)). Serve para ajustar o E_mod e os polinômios.
-- **TR224**, reunida por Thapa e Raghavachari ([2019](https://doi.org/10.1021/acs.jctc.9b00606)), da qual são usadas 207 moléculas. Serve de teste externo: os pKa dela não entram em nenhum ajuste.
-
-Cada passo responde a uma pergunta:
-
-| Passo | Pergunta |
-|---|---|
-| 1 | Qual é a qualidade do ajuste nas 82 moléculas? |
-| 2 | Qual é o erro na TR224, fora do ajuste? |
-| 3 | O erro depende do átomo que perde o próton e da faixa de pKa? |
-| 4 | Os cálculos reproduzem os resultados publicados por Pracht e Grimme? |
-| 5 | Qual fórmula do E_mod, ajustada a quais moléculas, dá o menor erro? |
-| 6 | O resultado depende de poucas moléculas? |
-| 7 | Usar vários confôrmeros, em vez de uma única estrutura, muda a previsão? |
-
-- [Dois níveis de reprodução](#dois-níveis-de-reprodução)
-- [Arquivos desta pasta](#arquivos-desta-pasta)
-- [Preparação](#preparação)
-- [Nível A: a partir das tabelas](#nível-a-a-partir-das-tabelas)
-- [O que cada passo mostra](#o-que-cada-passo-mostra)
-- [Nível B: refazer os cálculos](#nível-b-refazer-os-cálculos)
-- [Conjuntos de moléculas](#conjuntos-de-moléculas)
-- [Cuidados ao interpretar](#cuidados-ao-interpretar)
-
-## Dois níveis de reprodução
-
-O nível A parte das energias já calculadas, que estão nesta pasta. O nível B refaz também os cálculos. Comece pelo A.
-
-| Nível | O que refaz | Precisa de | Tempo |
-|---|---|---|---|
-| **A** | Ajustes, previsões e tabelas | Python, `numpy` e `pandas` | Menos de 1 minuto |
-| **B** | Os cálculos de xtb, CREST e ORCA e, depois, tudo do nível A | O mesmo do nível A, mais xtb, CREST e ORCA | Cerca de 1 h 30 min, mais 2 h 40 min para os confôrmeros |
-
-Os dois terminam em uma conferência automática, que compara 576 valores com os obtidos neste trabalho.
-
-## Arquivos desta pasta
-
-| Arquivo ou pasta | Conteúdo |
+| Aqui | Conteúdo |
 |---|---|
 | `1_calculos/` | Scripts que refazem os cálculos e, em `geometrias/`, as moléculas de cada conjunto. Só para o nível B |
 | `2_tabelas/` | Tabelas de referência: energias, cargas e ordens de ligação de cada conjunto, e o pKa experimental da TR224 |
@@ -50,7 +14,21 @@ Os dois terminam em uma conferência automática, que compara 576 valores com os
 | `rodar_analises.sh` | Roda os sete passos e a conferência |
 | `conferir.py`, `valores_de_referencia.csv` | A conferência e os valores usados nela |
 
-Os passos 1 e 2 usam scripts da raiz do repositório: `ajustar_emod_gama_pka.py` e `prever_pka.py`. Também vêm da raiz o `calc_energias.py`, as geometrias das 82 (`geometrias/`) e o pKa experimental delas (`dados/`). As tabelas de energia em `2_tabelas/82/` são cópias das de `resultados_82/`.
+Da raiz do repositório vêm só os arquivos do próprio protocolo: `calc_energias.py`, os scripts dos passos 1 e 2 (`ajustar_emod_gama_pka.py` e `prever_pka.py`), as geometrias das 82 (`geometrias/`) e o pKa experimental delas (`dados/`). As tabelas de energia em `2_tabelas/82/` são cópias das de `resultados_82/`.
+
+Há dois níveis. Os dois terminam na mesma conferência automática, que compara 576 valores com os de referência.
+
+| Nível | O que refaz | Precisa de | Tempo |
+|---|---|---|---|
+| **A** | Ajustes, previsões e tabelas, a partir das energias já calculadas | Python, `numpy` e `pandas` | Menos de 1 minuto |
+| **B** | Também os cálculos de xtb, CREST e ORCA | Os três programas | Cerca de 1 h 30 min, mais 2 h 40 min para os confôrmeros |
+
+- [Preparação](#preparação)
+- [Nível A: a partir das tabelas](#nível-a-a-partir-das-tabelas)
+- [O que cada passo mostra](#o-que-cada-passo-mostra)
+- [Nível B: refazer os cálculos](#nível-b-refazer-os-cálculos)
+- [Conjuntos de moléculas](#conjuntos-de-moléculas)
+- [Cuidados ao interpretar](#cuidados-ao-interpretar)
 
 ## Preparação
 
@@ -63,8 +41,6 @@ pip install -r requirements.txt
 Todos os comandos abaixo partem da pasta `pka_protocolo_zero`, e não de `analises/`.
 
 ## Nível A: a partir das tabelas
-
-Os cálculos de xtb, CREST e ORCA de todas as moléculas já foram executados neste trabalho. Os valores necessários para as análises (energias, cargas e ordens de ligação) foram reunidos nas tabelas de `analises/2_tabelas/`. Por isso, no nível A não é preciso instalar esses programas nem repetir os cálculos: os sete passos leem as tabelas e refazem os ajustes, as previsões e as métricas.
 
 Um comando roda os sete passos e a conferência:
 
@@ -117,7 +93,25 @@ MAD e RMSD em unidades de pKa. Erro = previsto − experimental. LFER é a reta 
 
 ### 1. Ajuste nas 82
 
-LFER com E_mod: MAD de 3,03 no treinamento e de 3,22 em LOO. As tabelas completas estão no [README](../README.md#resultados-nas-82-moléculas).
+### 1. Ajuste nas 82
+
+Este passo usa o E_mod deste protocolo, adaptado do termo de correção de Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)):
+
+```math
+E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a(H)
+\qquad (2)
+```
+
+Aqui, $`BO_{HX}`$ é a ordem de Mayer da ligação H–X no ácido, e $`q`$ são as cargas atômicas no ácido (HA) e na base (A). Os coeficientes $`c_0`$ a $`c_4`$ são ajustados às 82 moléculas e são os mesmos para todos os elementos. A dedução e as diferenças em relação ao termo original estão no [README principal](../README.md#dos-resultados-eletrônicos-à-energia-livre-e-ao-pka-previsto).
+
+Com a energia livre corrigida por esse E_mod (Γ corrigido), a LFER tem os seguintes erros:
+
+| Avaliação | MAD |
+|---|---|
+| Treinamento | 3,03 |
+| LOO | 3,22 |
+
+As tabelas completas estão nos [resultados das 82 moléculas](../README.md#resultados-nas-82-moléculas).
 
 ### 2. Teste externo na TR224
 
