@@ -113,33 +113,11 @@ python3 analises/conferir.py
 
 ## O que cada passo mostra
 
-As métricas MAD e RMSD são dadas em unidades de pKa. O erro de cada molécula é:
-
-```math
-\text{Erro} = pK_a^{\text{prev}} - pK_a^{\text{exp}}
-\qquad (1)
-```
-
-Um erro positivo indica que o pKa previsto está acima do experimental; um erro negativo, que está abaixo.
-
-LFER é o ajuste por uma reta, e CFER, por um polinômio cúbico. LOO (*leave-one-out*) indica que cada molécula foi prevista sem participar dos ajustes.
+MAD e RMSD em unidades de pKa. Erro = previsto − experimental. LFER é a reta e CFER, o polinômio cúbico. LOO (*leave-one-out*) indica que cada molécula foi prevista sem participar dos ajustes.
 
 ### 1. Ajuste nas 82
 
-Este passo usa o E_mod deste protocolo, adaptado do termo de correção de Pracht e Grimme ([2021](https://doi.org/10.1021/acs.jpca.1c03463)):
-
-```math
-E_{mod}=c_0+c_1\,BO_{HX}+c_2\,q_X^{HA}+c_3\,q_X^{A}+c_4\,q_H^{HA}
-\qquad (2)
-```
-
-Aqui, $`BO_{HX}`$ é a ordem de Mayer da ligação H–X no ácido, e $`q`$ são as cargas atômicas no ácido (HA) e na base (A). Os coeficientes $`c_0`$ a $`c_4`$ são ajustados às 82 moléculas e são os mesmos para todos os elementos. A dedução e as diferenças em relação ao termo original estão no [README principal](../README.md#dos-resultados-eletrônicos-à-energia-livre-e-ao-pka-previsto).
-
-Com a energia livre corrigida por esse E_mod (Γ corrigido), a LFER tem os seguintes erros:
-
-
-As tabelas completas estão nos [resultados das 82 moléculas](../README.md#resultados-nas-82-moléculas).
-```
+LFER com E_mod: MAD de 3,03 no treinamento e de 3,22 em LOO. As tabelas completas estão no [README](../README.md#resultados-nas-82-moléculas).
 
 ### 2. Teste externo na TR224
 
