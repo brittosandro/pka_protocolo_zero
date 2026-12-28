@@ -64,6 +64,8 @@ Todos os comandos abaixo partem da pasta `pka_protocolo_zero`, e não de `analis
 
 ## Nível A: a partir das tabelas
 
+Os cálculos de xtb, CREST e ORCA de todas as moléculas já foram executados neste trabalho. Os valores necessários para as análises (energias, cargas e ordens de ligação) foram reunidos nas tabelas de `analises/2_tabelas/`. Por isso, no nível A não é preciso instalar esses programas nem repetir os cálculos: os sete passos leem as tabelas e refazem os ajustes, as previsões e as métricas.
+
 Um comando roda os sete passos e a conferência:
 
 ```bash
