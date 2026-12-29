@@ -100,7 +100,7 @@ E_{mod}=c_0 + c_1\,BO_{a}(X) + c_2\,q_a(X) + c_3\,q_b(X) + c_4\,q_a(H)
 \qquad (2)
 ```
 
-Aqui, $`BO_{HX}`$ é a ordem de Mayer da ligação H–X no ácido, e $`q`$ são as cargas atômicas no ácido (HA) e na base (A). Os coeficientes $`c_0`$ a $`c_4`$ são ajustados às 82 moléculas e são os mesmos para todos os elementos. A dedução e as diferenças em relação ao termo original estão no [README principal](../README.md#dos-resultados-eletrônicos-à-energia-livre-e-ao-pka-previsto).
+Aqui, $`BO_{a}(X)`$ é a ordem de Mayer da ligação H–X no ácido, e $`q_a`$ e $`q_b`$ são as cargas atômicas no ácido (a) e na base (b). Os coeficientes $`c_0`$ a $`c_4`$ são ajustados às 82 moléculas e são os mesmos para todos os elementos. A dedução e as diferenças em relação ao termo original estão no [README principal](../README.md#dos-resultados-eletrônicos-à-energia-livre-e-ao-pka-previsto).
 
 Com a energia livre corrigida por esse E_mod (Γ corrigido), a LFER tem os seguintes erros:
 
@@ -156,8 +156,8 @@ Erro médio da LFER ajustada às 82, com Γ corrigido:
 | C–H | 17 | −0,41 | 9 | −1,63 | 1,95 |
 | S–H | 0 | – | 24 | −3,51 | 3,51 |
 
-- **Erro positivo (O–H):** o pKa previsto é alto demais, e o ácido parece mais fraco do que é. Isso acontece em 91% dos O–H da TR224.
-- **Erro negativo (N–H, S–H e C–H):** o pKa previsto é baixo demais, e o ácido parece mais forte do que é. Isso acontece em 97% dos N–H e em todos os S–H da TR224.
+- **Erro positivo (O–H):** o pKa previsto é alto demais, e o ácido parece mais fraco do que é.
+- **Erro negativo (N–H, S–H e C–H):** o pKa previsto é baixo demais, e o ácido parece mais forte do que é.
 - **O padrão já aparece nas 82.** Em LOO, os sinais são os mesmos para O, N e C. Portanto, não é uma particularidade da TR224.
 - **Os S–H são uma extrapolação.** Não há nenhum nas 82, e nem o E_mod nem a reta foram ajustados para eles.
 - **Os C–H exigem cautela.** São só 9 na TR224. Nas 82, o erro médio é pequeno porque erros grandes se compensam: o MAD deles em LOO é 5,27.
