@@ -208,23 +208,46 @@ A soma dos erros é −14,65, e −14,65/9 = −1,63, o erro médio. A soma dos 
 
 #### Como o efeito foi testado
 
-Duas mudanças foram feitas na LFER, separadas e juntas:
+Para saber de onde vem o erro, testamos duas hipóteses: ele depende do átomo que perde o próton, e depende da faixa de pKa das moléculas usadas no ajuste. O script desta análise é o `analises/3_scripts/3_atomo_e_faixa.py`.
 
-- **Termo por átomo:** uma constante somada ao pKa quando X é N e outra quando X é C, com o O como referência. No ajuste às 82, elas valem +2,79 para N e +1,78 para C. Assim, com o mesmo Γ corrigido, o pKa de um N–H é, em média, 2,79 unidades maior que o de um O–H. Os S–H recebem a equação dos O–H, porque não há dados para ajustar uma constante própria.
-- **Faixa de treinamento:** o E_mod e a reta são ajustados só às 56 moléculas com pKa de 0 a 20, em vez das 82, que vão de −24 a 50.
+**Hipótese 1: o átomo.** A LFER usa a mesma reta para todas as moléculas:
 
-| Treinamento | Termo por átomo | MAD em LOO, 56 moléculas de pKa 0 a 20 | MAD na TR224 (202) |
+```math
+\mathrm{p}K_a^{\mathrm{prev}}=a+b\,\Gamma_{\mathrm{corr}}
+\qquad (3)
+```
+
+No teste, a constante passa a depender do átomo X, e a inclinação continua a mesma para todos:
+
+```math
+\mathrm{p}K_a^{\mathrm{prev}}=a_X+b\,\Gamma_{\mathrm{corr}}
+\qquad (4)
+```
+
+O resultado são retas paralelas, uma para cada átomo. As constantes $`a_O`$, $`a_N`$ e $`a_C`$ são ajustadas junto com $`b`$. No ajuste às 82:
+
+| $`a_O`$ | $`a_N`$ | $`a_C`$ | $`b`$ |
 |---|---|---|---|
-| 82 | não | 2,54 | 3,02 |
-| 82 | sim | 2,09 | 2,19 |
-| pKa de 0 a 20 | não | 1,95 | 2,01 |
-| pKa de 0 a 20 | sim | 1,57 | 1,52 |
+| −149,76 | −146,97 | −147,97 | 0,752 |
 
-- **O átomo importa.** Com o termo por átomo, o MAD na TR224 cai de 3,02 para 2,19, sem mudar as moléculas de treinamento. O termo é significativo nas 82 (p = 0,023) e na faixa de 0 a 20 (p = 0,0002).
-- **A faixa também importa.** Treinar só de 0 a 20 reduz o MAD de 3,02 para 2,01. Os pKa muito altos ou muito baixos das 82 mudam a inclinação da reta, que passa de 0,77 para 0,54 sem eles.
-- **Os dois efeitos se somam em parte.** Juntos, levam o MAD a 1,52, metade do inicial.
-- **A carga do ácido explica menos que o átomo.** Um termo para a carga, no lugar do termo por átomo, reduz o MAD na TR224 só para 2,74 no treinamento com as 82. Quando o átomo já está no modelo, acrescentar a carga não traz ganho significativo.
-- **O termo por átomo não resolve os S–H.** No treinamento com as 82, o erro médio deles vai de −3,51 para −4,56, porque são tratados como O–H.
+O que importa é a diferença entre as constantes: $`a_N-a_O`$ = 2,79 e $`a_C-a_O`$ = 1,78. Assim, para o mesmo Γ corrigido, a reta dos N–H fica 2,79 unidades de pKa acima da reta dos O–H. No arquivo `3_parametros.csv`, a coluna `independente` traz $`a_O`$, e as colunas `constante_N` e `constante_C` trazem essas diferenças. Como não há S–H nas 82, eles usam $`a_O`$.
+
+**Hipótese 2: a faixa de pKa.** As 82 moléculas têm pKa de −24 a 50. No teste, o E_mod e a reta são ajustados só às 56 com pKa de 0 a 20.
+
+**Os quatro modelos.** Combinando as duas mudanças, temos quatro modelos, avaliados nas mesmas moléculas: as 56 de pKa 0 a 20, em LOO, e as 202 da TR224, que não participam de nenhum desses ajustes.
+
+| Modelo | Moléculas no ajuste | Constante | MAD nas 56 (LOO) | MAD na TR224 (202) |
+|---|---|---|---|---|
+| A (original) | 82 | $`a`$, única | 2,54 | 3,02 |
+| B | 82 | $`a_X`$, por átomo | 2,09 | 2,19 |
+| C | 56 | $`a`$, única | 1,95 | 2,01 |
+| D | 56 | $`a_X`$, por átomo | 1,57 | 1,52 |
+
+- **O átomo importa (modelos A e B).** Com $`a_X`$, o MAD na TR224 cai de 3,02 para 2,19, com as mesmas moléculas no ajuste. A melhora é significativa nas 82 (p = 0,023) e também na faixa de 0 a 20 (p = 0,0002).
+- **A faixa também importa (modelos A e C).** Ajustar só às moléculas de 0 a 20 reduz o MAD de 3,02 para 2,01. Os pKa muito altos ou muito baixos das 82 mudam a inclinação $`b`$ da reta, que passa de 0,77 para 0,54 sem eles.
+- **Os dois efeitos se somam em parte (modelos A e D).** Juntos, levam o MAD a 1,52, metade do inicial.
+- **A carga do ácido explica menos que o átomo.** Um termo para a carga, somado ao modelo A no lugar de $`a_X`$, reduz o MAD na TR224 só para 2,74. Quando o átomo já está no modelo, acrescentar a carga não traz ganho significativo.
+- **O modelo B não resolve os S–H.** O erro médio deles vai de −3,51 no modelo A para −4,56 no modelo B, porque usam a constante dos O–H.
 
 #### O que isso indica
 
@@ -232,8 +255,8 @@ Os dados mostram que uma única equação não serve igualmente bem para todos o
 
 Dois cuidados:
 
-- Os modelos treinados na faixa de 0 a 20 só valem dentro dela.
-- Estas comparações são exploratórias, porque a ideia de testar o átomo e a faixa surgiu dos erros na TR224. O `prever_pka.py` continua usando a LFER das 82, sem o termo por átomo.
+- Os modelos C e D, ajustados na faixa de 0 a 20, só valem dentro dela.
+- Estas comparações são exploratórias, porque a ideia de testar o átomo e a faixa surgiu dos erros na TR224. O `prever_pka.py` continua usando o modelo A, a LFER das 82 com uma constante única.
 
 As tabelas deste passo estão em `analises/4_saidas/`: `3_erro_por_molecula.csv`, `3_erro_por_atomo.csv`, `3_parametros.csv` (retas e constantes por átomo), `3_faixa_e_termo.csv`, `3_reducao_do_MAD.csv` e `3_valores_p.csv`.
 
