@@ -143,7 +143,7 @@ As métricas quase não mudam sem elas.
 
 ### 3. O erro depende do átomo e da faixa de pKa
 
-**O resultado depende do sítio de desprotonação.** O erro do protocolo não é aleatório: ele muda de sinal e de tamanho conforme o elemento do átomo X, que perde o próton. Por isso, o MAD de uma base inteira não basta para dizer quanto confiar em uma previsão. É preciso saber também de qual átomo o próton sai.
+O resultado depende do sítio de desprotonação. O protocolo zero apresenta um erro sistemático, associado ao elemento do átomo X, que perde o próton. Isso foi observado ao calcular o erro de cada molécula (pKa previsto − experimental) e agrupar os valores por elemento. Na TR224, o pKa previsto ficou acima do experimental em 91% dos O–H (erro médio de +2,21) e abaixo dele em 97% dos N–H (−3,77) e em todos os S–H (−3,51). Nas 82 moléculas, em LOO, os O–H e os N–H repetem esses sinais. Uma causa provável é o E_mod usar os mesmos coeficientes para todos os elementos, como discutido no fim desta seção. Por isso, o MAD de uma base inteira não basta para dizer quanto confiar em uma previsão: é preciso saber também de qual átomo o próton sai.
 
 #### Erro por átomo
 
